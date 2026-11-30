@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Replay a synthetic inference incident and compare FIFO with deadline-aware scheduling.">
+<title>Inference Black Box | Replay console</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="replays.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#replay">Skip to replay</a>
+<div class="shell">
+<header class="mast"><a class="brand" href="./"><span class="mark" aria-hidden="true">◈</span> BLACK BOX <span class="brand-sub">/ INFERENCE SYSTEMS</span></a><span class="mode"><i aria-hidden="true"></i> SYNTHETIC REPLAY</span></header>
+<main id="replay">
+<section class="intro" aria-labelledby="title">
+<div class="eyebrow"><span>01</span> / INCIDENT REPLAY LAB</div>
+<h1 id="title">What did a faster<br>p95 <em>leave out?</em></h1>
+<p>Give two inference schedulers the same requests. Replay the incident and see who got a first token on time, who missed, and who never got one.</p>
+</section>
+<noscript><p class="load error">Enable JavaScript to replay the recorded events.</p></noscript>
+<p class="load" id="load" role="status">Loading recorded simulation runs…</p>
+<div id="console" hidden>
+<section class="scenario" aria-label="Scenario controls">
+<fieldset><legend>SELECT SCENARIO</legend><div class="tabs" id="scenario-tabs"></div></fieldset>
+<div class="scenario-meta"><span class="mono" id="seed"></span><span id="scenario-description"></span></div>
+</section>
+<section class="panel scoreboard" aria-labelledby="score-title">
+<header class="section-head"><div><div class="eyebrow">02 / POLICY COMPARISON</div><h2 id="score-title">Two policies. One workload.</h2></div><span class="chip">FULL REPLAY WINDOW</span></header>
+<p class="muted note">First-token p95 omits requests without a token. On-time delivery counts <em>every</em> request offered by the cutoff.</p>
+<div class="cards" id="cards"></div>
+<div class="tenant-panel"><div class="eyebrow">ON-TIME DELIVERY BY TENANT</div><div id="tenants"></div></div>
+</section>
+<section class="panel chart-panel" aria-labelledby="chart-title">
+<header class="section-head"><div><div class="eyebrow">03 / INCIDENT TIMELINE</div><h2 id="chart-title">When did the incident turn?</h2></div><div class="legend"><span class="fifo">● FIFO</span><span class="deadline">◆ Deadline-aware</span></div></header>
+<div class="chart-controls"><label for="chart-mode">Plot</label><select id="chart-mode"><option value="tokens">On-time tokens</option><option value="queue">Queue depth</option></select></div>
+<p class="muted note" id="chart-note">Cumulative on-time first tokens. A flat line can mean nobody received an on-time token, even if workers were busy.</p>
+<div class="chart"><svg id="chart" viewBox="0 0 680 234" preserveAspectRatio="none" role="img" aria-label="Cumulative on-time first tokens across the replay"></svg></div>
+<div class="scrubber"><button type="button" id="play">▶ Play replay</button><div class="slider-wrap"><label for="clock">REPLAY CLOCK</label><input type="range" id="clock" aria-describedby="clock-hint" min="0" value="0" step="1"><span class="visually-hidden" id="clock-hint">Changes visible counts and events, not the full replay scorecards.</span></div><output id="time" for="clock"></output></div>
+<p class="clock-stats" id="clock-stats"></p>
+</section>
+<section class="panel inspector" aria-labelledby="inspector-title">
+<header class="section-head"><div><div class="eyebrow">04 / REQUEST INSPECTOR</div><h2 id="inspector-title">Follow a single request.</h2></div><span class="chip">SAME ID ACROSS POLICIES</span></header>
+<div class="filter-row"><label>Tenant<select id="tenant-filter"><option value="all">All tenants</option><option value="premium">Premium</option><option value="standard">Standard</option></select></label><label>View<select id="outcome-filter"><option value="all">All requests</option><option value="changed">Different outcomes</option><option value="missed">No on-time token in either</option></select></label></div>
+<div class="inspect-grid"><div><p class="mono muted note" id="request-count" role="status"></p><div class="request-scroll"><table><thead><tr><th scope="col">Request</th><th scope="col">FIFO</th><th scope="col">Deadline</th></tr></thead><tbody id="requests"></tbody></table></div><div class="pager"><button type="button" id="prev">← Prev</button><output id="page"></output><button type="button" id="next">Next →</button></div></div><div id="request-detail" class="detail"></div></div>
+</section>
+<details class="panel semantics"><summary>What this simulation proves, and what it doesn’t</summary><p>Results come from deterministic simulated arrivals, workers, and first-token events. These are not GPU measurements or production traffic. This comparison changes scheduler policy while holding the workload and failure schedule fixed within each scenario.</p><p>TTFT starts at ingress and ends at the first generated token, including waits and retries. The p95 here is nearest rank over requests that produced a token by the replay cutoff. On-time requires that token no later than the request’s deadline; rejected, expired, queued, and unfinished requests without an on-time token stay in the offered denominator. Queue age is sampled at cutoff, not the highest age ever observed.</p></details>
+</div>
+</main>
+<footer><span>INFERENCE BLACK BOX</span><span>DETERMINISTIC WORKLOADS / NO PRODUCTION DATA</span></footer>
+</div>
+</body>
+</html>

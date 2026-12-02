@@ -58,6 +58,13 @@ A worker outage interrupts requests before and after the first visible token. A 
 
 Kafka receipt replay is a separate guarantee: durable progress can be ahead of the broker acknowledgement after a crash. Offset retries cannot inflate the event-time projection, and conflicting bytes fail closed. This is a local Kafka and SQLite experiment, not a claim about GPU serving or cross-system exactly-once delivery.
 
+## New: replay a streaming latency trap
+
+Run `python3 -m inference_black_box.stream_probe` to see an offline SSE fixture
+where first-text p95 improves but visible latency and completion get worse.
+The [stream probe runbook](docs/stream-probe.md) explains the deadlines and
+failure cases. This is separate from the hosted scheduler demo.
+
 ## How it works
 
 ```text

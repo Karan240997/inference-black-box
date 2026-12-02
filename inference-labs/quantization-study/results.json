@@ -1,0 +1,20 @@
+[
+  {
+    "seed": 11,
+    "selected_alpha": 0.25,
+    "unscaled_nmse": 0.008829492569316073,
+    "scaled_nmse": 0.004833333862164847
+  },
+  {
+    "seed": 23,
+    "selected_alpha": 0.25,
+    "unscaled_nmse": 0.010067424857288575,
+    "scaled_nmse": 0.004847742054606625
+  },
+  {
+    "seed": 37,
+    "selected_alpha": 0.25,
+    "unscaled_nmse": 0.009171837873737954,
+    "scaled_nmse": 0.004718571177352169
+  }
+]

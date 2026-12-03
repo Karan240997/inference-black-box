@@ -8,7 +8,7 @@ A reproducible inference-incident replay lab. Compare how **FIFO** and **deadlin
 
 | Engineering question | Implementation | Reproduced result |
 | --- | --- | --- |
-| What does fusing the bias and ReLU operations save? | [Fused bias + ReLU · CUDA C++](inference-labs/fused-bias-relu/) | For a 2,048 × 8,192 FP16 activation, fusion removes one 32 MiB intermediate write and one 32 MiB read. This is a traffic calculation. The benchmark measures latency on the caller’s GPU. |
+| What does fusing the bias and ReLU operations save? | [Fused bias–ReLU CUDA kernel source](inference-labs/fused-bias-relu/bias_relu.cu) · [Build and benchmark](inference-labs/fused-bias-relu/) | For a 2,048 × 8,192 FP16 activation, fusion removes one 32 MiB intermediate write and one 32 MiB read. This is a traffic calculation. The benchmark measures latency on the caller’s GPU. |
 | Which requests can safely use an exported decoder? | [Export Guard · PyTorch](inference-labs/export-guard/) | Strict export succeeded for five one-layer Hugging Face configurations. Reloaded FP32 outputs matched eager across 20 held-out model/shape pairs on CPU. |
 | How can a decode kernel attend to scattered KV pages? | [Paged KV decode · Triton](inference-labs/paged-kv-decode-attention/) | Two stages divide the KV history and merge softmax partials. Ten CPU tests exercise the reference path, including empty sequences and invalid active pages. |
 | Can calibration reduce error from groupwise INT4? | [Activation-aware scaling · NumPy](inference-labs/quantization-study/) | Held-out normalized output error fell 45–52% across three synthetic linear layers. Calibration and evaluation use separate inputs. |

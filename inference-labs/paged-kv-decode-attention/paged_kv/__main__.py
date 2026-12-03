@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import platform
 
 import numpy as np
@@ -31,7 +32,13 @@ def options():
     parser.add_argument("--warmup", type=int, default=10)
     parser.add_argument("--iterations", type=int, default=40)
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--compare-sdpa", action="store_true", help="time paged gather + PyTorch SDPA on CUDA")
+    parser.add_argument("--peak-gbps", type=float, help="device's advertised peak bandwidth in decimal GB/s")
     args = parser.parse_args()
+    if args.peak_gbps is not None and (not math.isfinite(args.peak_gbps) or args.peak_gbps <= 0):
+        parser.error("peak bandwidth must be positive and finite")
+    if args.device == "cpu" and (args.compare_sdpa or args.peak_gbps is not None):
+        parser.error("CUDA is required for comparative timing and effective bandwidth")
     if args.batch < 1 or args.query_heads < 1 or args.kv_heads < 1:
         parser.error("batch, query heads and KV heads must be positive")
     if args.query_heads % args.kv_heads:
@@ -61,10 +68,25 @@ def timing_summary(samples):
     return {"p50_ms": float(p50), "p95_ms": float(p95), "samples_ms": samples}
 
 
+def logical_kv_bytes(plan, element_size):
+    """Count live K and V per request once, including a prefix shared between requests."""
+    return 2 * int(plan.lengths.sum()) * plan.kv_heads * plan.head_dim * element_size
+
+
+def bandwidth_summary(samples, byte_count, peak_gbps):
+    timing = timing_summary(samples)
+    elapsed_ms = timing["p50_ms"]
+    gbps = byte_count / (elapsed_ms * 1e6) if elapsed_ms > 0 else None
+    timing["logical_kv_gbps_at_p50"] = gbps
+    if peak_gbps is not None:
+        timing["logical_kv_pct_of_peak"] = 100 * gbps / peak_gbps if gbps is not None else None
+    return timing
+
+
 def run_cuda(args, query, key, value, table, lengths):
     import torch
 
-    from .runtime import bind, resolve_attention, torch_materialized
+    from .runtime import bind, resolve_attention, torch_materialized, torch_sdpa
 
     if not torch.cuda.is_available():
         raise SystemExit("CUDA benchmarking requires a CUDA-enabled PyTorch installation and a device.")
@@ -82,6 +104,8 @@ def run_cuda(args, query, key, value, table, lengths):
     bound = bind(plan, device)
     implementation, backend, reason = resolve_attention(q, k, v, bound, args.backend)
     implementations = {"torch_materialized": torch_materialized}
+    if args.compare_sdpa:
+        implementations["torch_gather_sdpa"] = torch_sdpa
     if backend == "triton":
         implementations["triton_split_kv"] = implementation
 
@@ -129,7 +153,12 @@ def run_cuda(args, query, key, value, table, lengths):
         "fallback_reason": reason,
         "float32_matmul_precision": torch.get_float32_matmul_precision(),
         "versions": versions,
-        "device_time": {name: timing_summary(values) for name, values in samples.items()},
+        "logical_kv_bytes_per_step": logical_kv_bytes(plan, q.element_size()),
+        "user_supplied_peak_gbps": args.peak_gbps,
+        "device_time": {
+            name: bandwidth_summary(values, logical_kv_bytes(plan, q.element_size()), args.peak_gbps)
+            for name, values in samples.items()
+        },
     }
 
 

@@ -6,6 +6,8 @@ A reproducible inference-incident replay lab. Compare how **FIFO** and **deadlin
 
 ## Model inference experiments
 
+[How to ship a PyTorch export when prompts change shape](docs/pytorch-export-shape-contracts.md) follows a decoder from export to serving, with architecture diagrams, runnable mask failures, and a rollback decision.
+
 | Engineering question | Implementation | Reproduced result |
 | --- | --- | --- |
 | What does fusing the bias and ReLU operations save? | [Fused bias–ReLU CUDA kernel source](inference-labs/fused-bias-relu/bias_relu.cu) · [Build and benchmark](inference-labs/fused-bias-relu/) | For a 2,048 × 8,192 FP16 activation, fusion removes one 32 MiB intermediate write and one 32 MiB read. This is a traffic calculation. The benchmark measures latency on the caller’s GPU. |

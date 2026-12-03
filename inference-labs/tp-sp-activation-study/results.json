@@ -1,0 +1,240 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "runs": [
+    {
+      "tokens": 128,
+      "seed": 7,
+      "tp": {
+        "input_residual_bytes_by_rank": [
+          65536,
+          65536
+        ],
+        "output_residual_bytes_by_rank": [
+          65536,
+          65536
+        ],
+        "max_abs_error_vs_dense": 0.0
+      },
+      "tp_sp": {
+        "input_residual_bytes_by_rank": [
+          32768,
+          32768
+        ],
+        "output_residual_bytes_by_rank": [
+          32768,
+          32768
+        ],
+        "max_abs_error_vs_dense": 0.0
+      }
+    },
+    {
+      "tokens": 128,
+      "seed": 19,
+      "tp": {
+        "input_residual_bytes_by_rank": [
+          65536,
+          65536
+        ],
+        "output_residual_bytes_by_rank": [
+          65536,
+          65536
+        ],
+        "max_abs_error_vs_dense": 0.0
+      },
+      "tp_sp": {
+        "input_residual_bytes_by_rank": [
+          32768,
+          32768
+        ],
+        "output_residual_bytes_by_rank": [
+          32768,
+          32768
+        ],
+        "max_abs_error_vs_dense": 0.0
+      }
+    },
+    {
+      "tokens": 128,
+      "seed": 41,
+      "tp": {
+        "input_residual_bytes_by_rank": [
+          65536,
+          65536
+        ],
+        "output_residual_bytes_by_rank": [
+          65536,
+          65536
+        ],
+        "max_abs_error_vs_dense": 0.0
+      },
+      "tp_sp": {
+        "input_residual_bytes_by_rank": [
+          32768,
+          32768
+        ],
+        "output_residual_bytes_by_rank": [
+          32768,
+          32768
+        ],
+        "max_abs_error_vs_dense": 0.0
+      }
+    },
+    {
+      "tokens": 512,
+      "seed": 7,
+      "tp": {
+        "input_residual_bytes_by_rank": [
+          262144,
+          262144
+        ],
+        "output_residual_bytes_by_rank": [
+          262144,
+          262144
+        ],
+        "max_abs_error_vs_dense": 0.0
+      },
+      "tp_sp": {
+        "input_residual_bytes_by_rank": [
+          131072,
+          131072
+        ],
+        "output_residual_bytes_by_rank": [
+          131072,
+          131072
+        ],
+        "max_abs_error_vs_dense": 0.0
+      }
+    },
+    {
+      "tokens": 512,
+      "seed": 19,
+      "tp": {
+        "input_residual_bytes_by_rank": [
+          262144,
+          262144
+        ],
+        "output_residual_bytes_by_rank": [
+          262144,
+          262144
+        ],
+        "max_abs_error_vs_dense": 0.0
+      },
+      "tp_sp": {
+        "input_residual_bytes_by_rank": [
+          131072,
+          131072
+        ],
+        "output_residual_bytes_by_rank": [
+          131072,
+          131072
+        ],
+        "max_abs_error_vs_dense": 0.0
+      }
+    },
+    {
+      "tokens": 512,
+      "seed": 41,
+      "tp": {
+        "input_residual_bytes_by_rank": [
+          262144,
+          262144
+        ],
+        "output_residual_bytes_by_rank": [
+          262144,
+          262144
+        ],
+        "max_abs_error_vs_dense": 0.0
+      },
+      "tp_sp": {
+        "input_residual_bytes_by_rank": [
+          131072,
+          131072
+        ],
+        "output_residual_bytes_by_rank": [
+          131072,
+          131072
+        ],
+        "max_abs_error_vs_dense": 0.0
+      }
+    },
+    {
+      "tokens": 1024,
+      "seed": 7,
+      "tp": {
+        "input_residual_bytes_by_rank": [
+          524288,
+          524288
+        ],
+        "output_residual_bytes_by_rank": [
+          524288,
+          524288
+        ],
+        "max_abs_error_vs_dense": 0.0
+      },
+      "tp_sp": {
+        "input_residual_bytes_by_rank": [
+          262144,
+          262144
+        ],
+        "output_residual_bytes_by_rank": [
+          262144,
+          262144
+        ],
+        "max_abs_error_vs_dense": 0.0
+      }
+    },
+    {
+      "tokens": 1024,
+      "seed": 19,
+      "tp": {
+        "input_residual_bytes_by_rank": [
+          524288,
+          524288
+        ],
+        "output_residual_bytes_by_rank": [
+          524288,
+          524288
+        ],
+        "max_abs_error_vs_dense": 0.0
+      },
+      "tp_sp": {
+        "input_residual_bytes_by_rank": [
+          262144,
+          262144
+        ],
+        "output_residual_bytes_by_rank": [
+          262144,
+          262144
+        ],
+        "max_abs_error_vs_dense": 0.0
+      }
+    },
+    {
+      "tokens": 1024,
+      "seed": 41,
+      "tp": {
+        "input_residual_bytes_by_rank": [
+          524288,
+          524288
+        ],
+        "output_residual_bytes_by_rank": [
+          524288,
+          524288
+        ],
+        "max_abs_error_vs_dense": 0.0
+      },
+      "tp_sp": {
+        "input_residual_bytes_by_rank": [
+          262144,
+          262144
+        ],
+        "output_residual_bytes_by_rank": [
+          262144,
+          262144
+        ],
+        "max_abs_error_vs_dense": 0.0
+      }
+    }
+  ]
+}

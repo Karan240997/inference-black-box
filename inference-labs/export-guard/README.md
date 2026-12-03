@@ -11,6 +11,10 @@ A graph can capture successfully at the example shape and still specialize a bra
 | [Regression tests](tests/test_export_guard.py) | Constraint failure, corruption, version mismatch, contract enforcement, and route accuracy |
 | [CPU workflow](.github/workflows/check.yml) | Portable workflow definition for the CPU tests and demo |
 
+## Hugging Face coverage
+
+The [five-family capture matrix](hf-matrix/) runs strict export and round-trip numerical checks for three encoders and two causal decoders. All five one-layer configurations passed. Across 20 held-out model/shape pairs, the maximum FP32 CPU error was zero. [Recorded results](hf-matrix/results.json)
+
 ## Run the demo
 
 On Linux with Python 3.12, install the pinned CPU PyTorch build. The demo uses synthetic tokens and local weights.

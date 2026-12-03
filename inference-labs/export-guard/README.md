@@ -13,6 +13,8 @@ A graph can capture successfully at the example shape and still specialize a bra
 
 ## Hugging Face coverage
 
+Read the [PyTorch export walkthrough](../../docs/pytorch-export-shape-contracts.md) to reproduce the five-model comparison and see how the exported GPT-2 graph handles a mismatched attention mask.
+
 The [five-family capture matrix](hf-matrix/) runs strict export and round-trip numerical checks for three encoders and two causal decoders. All five one-layer configurations passed. Across 20 held-out model/shape pairs, the maximum FP32 CPU error was zero. [Recorded results](hf-matrix/results.json)
 
 ## Run the demo

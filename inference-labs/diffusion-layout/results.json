@@ -1,0 +1,47 @@
+{
+  "torch": "2.7.1+cpu",
+  "diffusers": "0.33.1",
+  "device": "CPU",
+  "threads": 1,
+  "dtype": "float32",
+  "seed": 708,
+  "warmup_pairs": 1,
+  "measured_seeds": [
+    17,
+    23,
+    37,
+    41,
+    59,
+    73
+  ],
+  "steps": 4,
+  "latent_shape": [
+    1,
+    4,
+    16,
+    16
+  ],
+  "max_relative_l2_final_latent": 3.003127062584099e-07,
+  "latencies_ms": {
+    "nchw": [
+      16.313219,
+      16.396175,
+      15.435657,
+      20.400357,
+      17.403451,
+      33.077294
+    ],
+    "channels_last": [
+      16.602555,
+      15.878144,
+      17.482251,
+      18.247914,
+      16.893053,
+      26.147619
+    ]
+  },
+  "median_trajectory_ms": {
+    "nchw": 16.899813,
+    "channels_last": 17.187652
+  }
+}

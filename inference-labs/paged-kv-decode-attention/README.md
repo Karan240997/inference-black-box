@@ -59,6 +59,12 @@ The query is a single decode token per live sequence. Inputs are `Q[B, Hq, D]`, 
 
 The CUDA entry point accepts contiguous FP16 or BF16 tensors, page sizes 16 and 32, and head dimensions 32, 64 or 128. Active Q/K/V data and scaled logits must be finite. The production gaps are packed GQA loads for KV reuse, a short-context single-kernel path, CUDA Graph-safe workspace reuse, and direct integration with a changing device-side page table. This lab implements decode attention only. Prefill, KV allocation and eviction, distributed sharding, FP8 and end-to-end serving latency require separate work.
 
+## Arithmetic intensity of single-token decode
+
+For sequence length `L` and head dimension `D`, QK and PV together use about `4 × L × D` FLOPs per query head, counting a multiply-add as two FLOPs. With 32 query heads and eight KV heads, a perfect reuse of each FP16 K and V element across its four associated queries gives `(32 × 4LD) / (8 × 4LD) = 4` FLOP per KV byte. If every query rereads its own full K and V history from DRAM, the ratio is 1 FLOP per KV byte. These are analytical bounds for KV traffic under those two reuse assumptions. Softmax, page-table reads, Q and output traffic, mask overhead and split workspace are excluded.
+
+The current CUDA-event harness compares the Triton implementation with its explicit PyTorch gather/matmul reference. It reports elapsed time after warm-up and a per-case correctness check. An on-device roofline needs measured DRAM traffic and device time; a PyTorch SDPA comparison also needs a layout-matched baseline with gather costs reported separately.
+
 ## Compare GPU generations
 
 Run the same seeded shape and split-size sweep on Ampere A100, Hopper H100 and Blackwell B200 if available. Capture model-independent kernel behavior before adding serving traffic.

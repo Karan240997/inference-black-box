@@ -12,6 +12,7 @@ A reproducible inference-incident replay lab. Compare how **FIFO** and **deadlin
 | How can a decode kernel attend to scattered KV pages? | [Paged KV decode · Triton](inference-labs/paged-kv-decode-attention/) | Two stages divide the KV history and merge softmax partials. Ten CPU tests exercise the reference path, including empty sequences and invalid active pages. |
 | Can calibration reduce error from groupwise INT4? | [Activation-aware scaling · NumPy](inference-labs/quantization-study/) | Held-out normalized output error fell 45–52% across three synthetic linear layers. Calibration and evaluation use separate inputs. |
 | How much residual storage does sequence sharding save? | [Tensor + sequence parallelism · NumPy](inference-labs/tp-sp-activation-study/) | At 1,024 tokens the input residual shrank from 512 to 256 KiB per rank on two CPU processes. All nine cases matched the dense reference within tolerance. |
+| Does a layout change help denoising? | [Conditional U-Net · Diffusers](inference-labs/diffusion-layout/) | Over six CPU seeds, a four-step trajectory took 16.90 ms median in the baseline layout and 17.19 ms in channels-last. |
 
 [Run the experiments and inspect their evidence](inference-labs/).
 

@@ -89,3 +89,27 @@ jobs:
         run: |
           python study.py
           python -c 'import json; a=json.load(open("results.json")); assert a["device"]=="CPU" and a["max_relative_l2_final_latent"] < 1e-5'
+
+  cuda-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: inference-labs/fused-bias-relu
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CUDA build tools
+        run: |
+          python -m pip install --target "$RUNNER_TEMP/cuda-tools" \
+            nvidia-cuda-nvcc==13.1.115 nvidia-cuda-runtime==13.1.80 \
+            nvidia-cuda-crt==13.1.115 nvidia-nvvm==13.1.115 nvidia-cuda-cccl==13.1.115
+      - name: Compile SM80 and run host reference checks
+        run: |
+          toolkit="$RUNNER_TEMP/cuda-tools/nvidia/cu13"
+          "$toolkit/bin/nvcc" -L"$toolkit/lib" -O3 -std=c++17 -arch=sm_80 bias_relu.cu benchmark.cpp -o "$RUNNER_TEMP/bias_relu_bench"
+          "$RUNNER_TEMP/bias_relu_bench" --cpu-check

@@ -22,7 +22,7 @@ python -m unittest discover -s tests -v
 python -m paged_kv --length 259 --pages-per-split 2
 ```
 
-On Python 3.12.16 with NumPy 2.3.5, ten CPU tests passed. The seeded demo checks logical lengths **259, 129 and 0**, eight query heads, two KV heads, and nine splits. Maximum absolute error between the NumPy split computation and the FP64 materialized oracle was **2.22e-16**.
+On Python 3.12.16 with NumPy 2.3.5, ten NumPy reference tests passed. Two additional tests verify PyTorch SDPA parity and the logical bandwidth calculation. The seeded demo checks logical lengths **259, 129 and 0**, eight query heads, two KV heads, and nine splits. Maximum absolute error between the NumPy split computation and the FP64 materialized oracle was **2.22e-16**.
 
 ## Compile and interpret without a GPU
 
@@ -44,10 +44,10 @@ python -m unittest discover -s tests -p test_cuda.py -v
 mkdir -p reports
 python -m paged_kv --device cuda --backend triton --dtype bfloat16 \
   --batch 1 --query-heads 32 --kv-heads 8 --head-dim 128 \
-  --length 8192 --pages-per-split 8 --iterations 100 > reports/decode.json
+  --length 8192 --pages-per-split 8 --iterations 100 --compare-sdpa > reports/decode.json
 ```
 
-The harness first checks both CUDA outputs against an FP64 NumPy oracle computed from the rounded inputs. It then warms both backends, alternates run order and records CUDA events around each invocation. It emits raw samples, p50/p95 device time, maximum absolute error and split scratch bytes. Host setup, metadata upload and compilation happen before measurement. The eager baseline gathers logical K/V once per KV head and uses grouped matmul and softmax in FP32. Its timings answer the cost of materialization in this lab. A production comparison also needs an optimized serving kernel with a matched cache layout, datatype and workload.
+The harness first checks both CUDA outputs against an FP64 NumPy oracle computed from the rounded inputs. It then warms both backends, alternates run order and records CUDA events around each invocation. It emits raw samples, p50/p95 device time, maximum absolute error and split scratch bytes. Host setup, metadata upload and compilation happen before measurement. The eager baseline gathers logical K/V once per KV head and uses grouped matmul and softmax in FP32. Its timings answer the cost of materialization in this lab. With `--compare-sdpa`, the third timed path gathers the same paged cache and handles ragged padding before calling PyTorch SDPA. Its timing includes the gather and padding. Pass `--peak-gbps` with the specific device's documented decimal GB/s to add a logical-throughput percentage. Logical KV bytes count K and V once per active token and KV head per request. Shared prefixes count once per request. Q/output tensors, metadata and rereads are excluded. Only hardware profiling can establish actual DRAM traffic.
 
 ## Design and limits
 
@@ -63,7 +63,7 @@ The CUDA entry point accepts contiguous FP16 or BF16 tensors, page sizes 16 and 
 
 For sequence length `L` and head dimension `D`, QK and PV together use about `4 × L × D` FLOPs per query head, counting a multiply-add as two FLOPs. With 32 query heads and eight KV heads, a perfect reuse of each FP16 K and V element across its four associated queries gives `(32 × 4LD) / (8 × 4LD) = 4` FLOP per KV byte. If every query rereads its own full K and V history from DRAM, the ratio is 1 FLOP per KV byte. These are analytical bounds for KV traffic under those two reuse assumptions. Softmax, page-table reads, Q and output traffic, mask overhead and split workspace are excluded.
 
-The current CUDA-event harness compares the Triton implementation with its explicit PyTorch gather/matmul reference. It reports elapsed time after warm-up and a per-case correctness check. An on-device roofline needs measured DRAM traffic and device time; a PyTorch SDPA comparison also needs a layout-matched baseline with gather costs reported separately.
+The CUDA-event harness compares the Triton implementation with an explicit PyTorch gather/matmul reference and optional gather-plus-SDPA path. Each path uses the same paged inputs and passes its own correctness check before timing. An on-device roofline also needs measured DRAM bytes from a hardware profiler.
 
 ## Compare GPU generations
 

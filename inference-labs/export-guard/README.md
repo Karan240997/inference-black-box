@@ -9,13 +9,14 @@ A graph can capture successfully at the example shape and still specialize a bra
 | [Bundle builder](export_guard/bundle.py) | Strict capture, FX operator inventory, symbolic constraints, checkpoint round trip, numerical gate, atomic promotion |
 | [Request contract](export_guard/contract.py) | Independent batch and sequence bounds, with a larger bounded eager region |
 | [Regression tests](tests/test_export_guard.py) | Constraint failure, corruption, version mismatch, contract enforcement, and route accuracy |
-| [CPU workflow](.github/workflows/check.yml) | Reproducible test and demo on pull requests |
+| [CPU workflow](.github/workflows/check.yml) | Portable workflow definition for the CPU tests and demo |
 
 ## Run the demo
 
 On Linux with Python 3.12, install the pinned CPU PyTorch build. The demo uses synthetic tokens and local weights.
 
 ```sh
+cd inference-labs/export-guard
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install 'torch==2.8.0' --index-url https://download.pytorch.org/whl/cpu

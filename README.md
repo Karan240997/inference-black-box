@@ -2,7 +2,17 @@
 
 A reproducible inference-incident replay lab. Compare how **FIFO** and **deadline-aware admission** behave under the same request trace, then inspect which requests were served, delayed, expired or retried.
 
-**The demo is a simulation.** It does not run a model, use a GPU, or benchmark a production inference server. The optional Kafka check runs a real broker and SQLite against the simulated trace. The browser replays those generated results, not a live Kafka stream.
+**The incident replay is a simulation.** It does not run a model, use a GPU, or benchmark a production inference server. The optional Kafka check runs a real broker and SQLite against the simulated trace. The browser replays those generated results, not a live Kafka stream.
+
+## Model inference experiments
+
+| Engineering question | Implementation | Reproduced result |
+| --- | --- | --- |
+| Which requests can safely use an exported decoder? | [Export Guard · PyTorch](inference-labs/export-guard/) | Reloaded FP32 logits matched eager execution at five CPU shapes. The release tests include a failed capture and a damaged bundle. |
+| How can a decode kernel attend to scattered KV pages? | [Paged KV decode · Triton](inference-labs/paged-kv-decode-attention/) | Two stages divide the KV history and merge softmax partials. Ten CPU tests exercise the reference path, including empty sequences and invalid active pages. |
+| Can calibration reduce error from groupwise INT4? | [Activation-aware scaling · NumPy](inference-labs/quantization-study/) | Held-out normalized output error fell 45–52% across three synthetic linear layers. Calibration and evaluation use separate inputs. |
+
+[Run the experiments and inspect their evidence](inference-labs/).
 
 ## Replay it
 

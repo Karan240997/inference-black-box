@@ -1,11 +1,11 @@
 # Inference engineering labs
 
-Original implementations and reproducible experiments with attributed research references.
+These small experiments address three decisions an inference engineer faces when deploying a model. Each directory includes the implementation, a reproducible check, and the limits of its results.
 
-| Lab | Evidence |
-| --- | --- |
-| [Export Guard](export-guard) | Exact CPU logit parity across five decoder shapes and eight passing tests |
-| [Paged KV decode attention](paged-kv-decode-attention) | Ten CPU checks, Triton interpreter parity and 12 offline binaries for SM80, SM90 and SM100 |
-| [Activation-aware INT4](quantization-study) | 45–52% lower held-out error in a synthetic CPU linear-layer experiment across three seeds |
+| Decision | Evidence to inspect | Run from the project directory |
+| --- | --- | --- |
+| [Promote a graph or keep eager fallback](export-guard/) | [Eight regression tests](export-guard/tests/test_export_guard.py) exercise shape constraints, parity and artifact integrity for one decoder. | `python -m unittest discover -s tests -v` after installing CPU PyTorch |
+| [Partition paged decode across thread blocks](paged-kv-decode-attention/) | [Triton kernels](paged-kv-decode-attention/paged_kv/kernels.py) use per-split FP32 softmax state. [Reference tests](paged-kv-decode-attention/tests/test_reference.py) cover page boundaries and empty sequences. | `python -m paged_kv --length 259 --pages-per-split 2` after installing NumPy |
+| [Select channel scaling for groupwise INT4](quantization-study/) | [Seed-level results](quantization-study/results.json) retain the baseline and calibrated errors on held-out inputs. | `OPENBLAS_NUM_THREADS=1 python study.py` after installing NumPy |
 
-The first two projects include portable workflow configurations in their own directories. Their READMEs detail test commands and the scope of GPU measurements.
+The GPU path includes optional parity checks and a CUDA-event timing harness. Published measurements cover CPU numerics, interpreter verification and offline code generation. On-device timings require a physical GPU.

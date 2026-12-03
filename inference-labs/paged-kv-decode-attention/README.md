@@ -13,9 +13,10 @@ A two-stage Triton kernel for single-token grouped-query attention directly over
 
 ## Run the verified path
 
-Python 3.10 or later and NumPy are sufficient.
+Python 3.10 or later and NumPy are sufficient for the reference checks. Run the following commands from the repository root.
 
 ```bash
+cd inference-labs/paged-kv-decode-attention
 python -m pip install .
 python -m unittest discover -s tests -v
 python -m paged_kv --length 259 --pages-per-split 2

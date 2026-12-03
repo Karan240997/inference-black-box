@@ -1,0 +1,91 @@
+name: Verify inference labs (CPU)
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: inference-labs/export-guard
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'torch==2.8.0' --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m unittest discover -s tests -v
+      - run: python -m export_guard demo --bundle "$RUNNER_TEMP/tiny-decoder.zip"
+
+  paged-kv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: inference-labs/paged-kv-decode-attention
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'torch==2.8.0' --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install 'numpy==1.26.4' .
+      - name: Require CPU SDPA parity (no silent skip)
+        run: |
+          python -c 'import torch; assert torch.version.cuda is None'
+          python -m unittest discover -s tests -v
+          python -m paged_kv --length 259 --pages-per-split 2
+
+  numpy-studies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy==1.26.4'
+      - working-directory: inference-labs/quantization-study
+        run: |
+          python study.py > "$RUNNER_TEMP/int4.json"
+          python -c 'import json, math, sys; a=json.load(open(sys.argv[1])); assert [x["seed"] for x in a]==[11,23,37]; assert all(0 < x["scaled_nmse"] < x["unscaled_nmse"] and math.isfinite(x["unscaled_nmse"]) for x in a)' "$RUNNER_TEMP/int4.json"
+      - working-directory: inference-labs/tp-sp-activation-study
+        run: |
+          python study.py > "$RUNNER_TEMP/sharding.json"
+          python -c 'import json, sys; a=json.load(open(sys.argv[1]))["runs"]; assert len(a)==9' "$RUNNER_TEMP/sharding.json"
+
+  model-fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'torch==2.7.1' --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install 'transformers==4.49.0' 'diffusers==0.33.1' 'scipy==1.15.3' 'numpy==1.26.4'
+      - working-directory: inference-labs/export-guard/hf-matrix
+        run: |
+          python matrix.py
+          python -c 'import json; a=json.load(open("results.json"))["models"]; assert len(a)==5; assert all(x["status"]=="pass" and len(x["max_abs_error_by_shape"])==4 for x in a.values()), a'
+      - working-directory: inference-labs/diffusion-layout
+        run: |
+          python study.py
+          python -c 'import json; a=json.load(open("results.json")); assert a["device"]=="CPU" and a["max_relative_l2_final_latent"] < 1e-5'

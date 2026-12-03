@@ -1,0 +1,77 @@
+{
+  "torch": "2.7.1+cpu",
+  "transformers": "4.49.0",
+  "device": "cpu",
+  "dtype": "float32",
+  "strict": true,
+  "seed": 616,
+  "capture_shape": [
+    2,
+    16
+  ],
+  "validation_shapes": [
+    [
+      1,
+      8
+    ],
+    [
+      3,
+      12
+    ],
+    [
+      4,
+      32
+    ],
+    [
+      2,
+      64
+    ]
+  ],
+  "models": {
+    "BERT": {
+      "status": "pass",
+      "max_abs_error_by_shape": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "RoBERTa": {
+      "status": "pass",
+      "max_abs_error_by_shape": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "DistilBERT": {
+      "status": "pass",
+      "max_abs_error_by_shape": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "OPT": {
+      "status": "pass",
+      "max_abs_error_by_shape": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "GPT-2": {
+      "status": "pass",
+      "max_abs_error_by_shape": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

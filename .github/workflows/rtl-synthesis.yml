@@ -1,0 +1,37 @@
+name: Verify RTL synthesis MCP
+
+on:
+  push:
+    paths:
+      - "developer-tools/rtl-synthesis-mcp/**"
+      - ".github/workflows/rtl-synthesis.yml"
+  pull_request:
+    paths:
+      - "developer-tools/rtl-synthesis-mcp/**"
+      - ".github/workflows/rtl-synthesis.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  synthesis-and-protocol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: developer-tools/rtl-synthesis-mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the synthesis tool and MCP SDK
+        run: python -m pip install -r requirements.txt yowasp-yosys==0.71.0.0.post1285
+      - name: Rebuild and compare the synthesis snapshot
+        run: |
+          python capture.py --yosys yowasp-yosys
+          git diff --exit-code -- evidence.json
+      - name: Test cell comparisons and the MCP protocol
+        env:
+          YOSYS: yowasp-yosys
+        run: python -m unittest -v

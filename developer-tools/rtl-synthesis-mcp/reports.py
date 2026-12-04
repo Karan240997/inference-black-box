@@ -72,9 +72,16 @@ def compare(root):
     if (operator["generator"] != ripple["generator"] or receipt.get("equivalence") != "passed"
             or receipt.get("proven_bits") != 9):
         return {"status": "withheld", "reason": "compatible proven pair required"}
+    operator_counts = operator["cells_by_type"]
+    ripple_counts = ripple["cells_by_type"]
+    cell_types = sorted(operator_counts.keys() | ripple_counts.keys())
     return {
         "status": "comparable",
         "operator_cells": operator["generic_cells"], "ripple_cells": ripple["generic_cells"],
         "ripple_minus_operator_cells": ripple["generic_cells"] - operator["generic_cells"],
+        "ripple_minus_operator_by_type": {
+            cell_type: ripple_counts.get(cell_type, 0) - operator_counts.get(cell_type, 0)
+            for cell_type in cell_types
+        },
         "proven_output_bits": receipt["proven_bits"], "measure": "generic Yosys cell count",
     }

@@ -10,7 +10,7 @@ from pathlib import Path
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-from reports import ROOT, INPUT_FILES, compare, inspect_experiment
+from reports import ROOT, INPUT_FILES, compare, inspect_experiment, report_hash
 
 
 def sandbox(root):
@@ -54,6 +54,21 @@ class EvidenceTests(unittest.TestCase):
         self.edit_receipt(lambda s: s.update(proven_bits=8))
         self.assertEqual(compare(self.root)["status"], "withheld")
 
+    def test_cell_type_delta_includes_types_present_in_either_report(self):
+        def set_fixture_counts(receipt):
+            for experiment, top, counts in (
+                ("operator", "add_operator", {"A": 5, "B": 3}),
+                ("ripple", "add_ripple", {"B": 3, "C": 1}),
+            ):
+                raw = receipt["reports"][experiment]
+                raw["modules"]["\\" + top].update(num_cells_by_type=counts, num_cells=sum(counts.values()))
+                receipt["report_sha256"][experiment] = report_hash(raw)
+
+        self.edit_receipt(set_fixture_counts)
+        delta = compare(self.root)
+        self.assertEqual(delta["ripple_minus_operator_by_type"], {"A": -5, "B": 0, "C": 1})
+        self.assertEqual(sum(delta["ripple_minus_operator_by_type"].values()), delta["ripple_minus_operator_cells"])
+
     @unittest.skipUnless(os.environ.get("YOSYS") or shutil.which("yosys"), "set YOSYS to run real synthesis")
     def test_bad_rtl_preserves_previous_receipt(self):
         for filename in ("capture.py", "reports.py"):
@@ -90,6 +105,7 @@ class ProtocolTest(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(res.structuredContent["generic_cells"], 49)
                     delta = (await session.call_tool("compare_adders", {})).structuredContent
                     self.assertEqual((delta["ripple_minus_operator_cells"], delta["proven_output_bits"]), (-12, 9))
+                    self.assertEqual(delta["ripple_minus_operator_by_type"], {"$_AND_": -8, "$_OR_": -4, "$_XOR_": 0})
                     invalid = await session.call_tool("inspect_synthesis", {"experiment": "../flow.ys"})
                     self.assertTrue(invalid.isError)
                     with (root / "rtl/adders.v").open("a") as src:
@@ -97,6 +113,7 @@ class ProtocolTest(unittest.IsolatedAsyncioTestCase):
                     stale = (await session.call_tool("compare_adders", {})).structuredContent
                     self.assertEqual(stale["status"], "withheld")
                     self.assertNotIn("ripple_minus_operator_cells", stale)
+                    self.assertNotIn("ripple_minus_operator_by_type", stale)
                     (root / "evidence.json").unlink()
                     missing = (await session.call_tool("inspect_synthesis", {"experiment": "ripple"})).structuredContent
                     self.assertEqual(missing["status"], "missing")

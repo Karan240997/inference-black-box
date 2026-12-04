@@ -11,7 +11,7 @@ An engineer changes an adder, then asks an assistant whether the new RTL uses fe
 | Addition operator | 23 | 11 | 15 | 49 |
 | Ripple carry | 15 | 7 | 15 | 37 |
 
-The explicit ripple implementation used 12 fewer generic cells in this flow. Area, delay and power would require a target cell library and constraints. Both implementations are educational fixtures. The [evidence snapshot](evidence.json) includes the cell histograms, design statistics, Yosys revision, input hashes and proof outcome.
+The ripple implementation used eight fewer AND cells and four fewer OR cells. Its XOR count stayed at 15. The comparison returns these signed differences in `ripple_minus_operator_by_type`, including any cell type that appears in only one report. The differences sum to the change in total generic cells. Area, delay and power would require a target cell library and constraints. Both implementations are educational fixtures. The [evidence snapshot](evidence.json) includes the cell histograms, design statistics, Yosys revision, input hashes and proof outcome.
 
 ## Run the two-tool demo
 
@@ -30,7 +30,7 @@ The [client](demo.py) starts the [server](server.py) over stdio, negotiates the 
 | Tool | Arguments | Output |
 | --- | --- | --- |
 | `inspect_synthesis` | `{"experiment":"operator"}` or `{"experiment":"ripple"}` | Freshness, tool revision, generic cell counts and report hash |
-| `compare_adders` | `{}` | Cell-count delta and proven output-bit count, or a withheld comparison |
+| `compare_adders` | `{}` | Total and per-type cell-count differences (ripple minus operator) and proven output-bit count, or a withheld comparison |
 
 ## Regenerate and test a bad change
 

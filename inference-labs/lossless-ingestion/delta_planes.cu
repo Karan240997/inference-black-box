@@ -1,5 +1,6 @@
 // Optional CUDA preconditioner and device-vs-host verification.
 #include <cuda_runtime.h>
+#include "delta_planes_kernel.cuh"
 
 #include <algorithm>
 #include <cstdint>
@@ -11,35 +12,6 @@
 namespace {
 constexpr unsigned fields = 8;
 constexpr unsigned tile_rows = 32;
-
-// The input and output buffers must be separate and describe one frame.
-// A 32 x 8 tile is loaded as contiguous words. On output, adjacent lanes
-// operate on adjacent rows of a single (field, byte-position) plane.
-__global__ void delta_planes(const uint32_t *__restrict__ src, uint8_t *__restrict__ dst,
-                             unsigned rows) {
-  __shared__ uint32_t tile[tile_rows][fields + 1];
-  const unsigned flat = threadIdx.y * tile_rows + threadIdx.x;
-  const unsigned origin = blockIdx.x * tile_rows;
-  const unsigned load_row = origin + flat / fields;
-  if (load_row < rows) {
-    tile[flat / fields][flat % fields] = src[load_row * fields + flat % fields];
-  }
-  __syncthreads();
-  const unsigned row = origin + threadIdx.x;
-  const unsigned field = threadIdx.y;
-  if (row >= rows)
-    return;
-
-  uint32_t prev = 0;
-  if (threadIdx.x)
-    prev = tile[threadIdx.x - 1][field];
-  else if (origin)
-    prev = src[(origin - 1) * fields + field];
-  const uint32_t delta = tile[threadIdx.x][field] - prev;
-  for (unsigned byte = 0; byte < 4; ++byte) {
-    dst[(field * 4 + byte) * rows + row] = uint8_t(delta >> (8 * byte));
-  }
-}
 
 void check(cudaError_t status) {
   if (status != cudaSuccess)

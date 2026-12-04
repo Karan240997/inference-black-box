@@ -4,6 +4,10 @@ A reproducible inference-incident replay lab. Compare how **FIFO** and **deadlin
 
 **The incident replay is a simulation.** It does not run a model, use a GPU, or benchmark a production inference server. The optional Kafka check runs a real broker and SQLite against the simulated trace. The browser replays those generated results, not a live Kafka stream.
 
+## GPU numerical computing
+
+The [CUDA and OpenMP option pricer](gpu-labs/asian-option-pricer/) includes source, numerical controls and reproducible hardware timings. [What a second A100 buys for 4.19 million Monte Carlo paths](docs/asian-option-pricing-scaling.md) explains why an initial 2.21× speedup became 1.91× in longer counterbalanced runs.
+
 ## Model inference experiments
 
 [How to ship a PyTorch export when prompts change shape](docs/pytorch-export-shape-contracts.md) follows a decoder from export to serving, with architecture diagrams, runnable mask failures, and a rollback decision.

@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "measured_utc_date": "2026-12-04",
+  "hardware": {
+    "gpus_available": 2,
+    "gpu_model": "NVIDIA A100-SXM4-80GB",
+    "memory_mib_per_gpu": 81920,
+    "compute_capability": "8.0",
+    "pair_topology": "NV12",
+    "driver": "595.112.07",
+    "cpu_model": "AMD EPYC 7742 64-Core Processor",
+    "nvcc": "13.2.86",
+    "gcc": "13.3.0",
+    "openmp": "4.5"
+  },
+  "workload": {
+    "paths": 4194304,
+    "steps": 252,
+    "seed": 616,
+    "spot": 100,
+    "strike": 100,
+    "rate": 0.03,
+    "volatility": 0.2,
+    "years": 1,
+    "precision": "FP64",
+    "model": "Discounted arithmetic-average Asian call and terminal European call, no dividend. All 252 observation dates exclude time zero."
+  },
+  "wall_time_scope": "End-to-end pricing call measured by a host steady clock. Includes worker setup, allocations, simulation, copying and merging block totals, and teardown. Excludes program startup, warm-ups and output validation.",
+  "matched_protocol": {
+    "warmups_per_backend": 1,
+    "timed_per_backend": 3,
+    "wall_seconds": {
+      "cpu_4_threads": [7.679307987, 7.671387111, 7.660816977],
+      "cpu_16_threads": [1.917463566, 1.917100797, 1.91709153],
+      "one_gpu": [0.02091049, 0.021820149, 0.022264924],
+      "two_gpus": [0.010032161, 0.009871666, 0.009571665]
+    }
+  },
+  "gpu_order_repeat": {
+    "warmups_per_block": 10,
+    "timed_per_block": 11,
+    "blocks": [
+      {
+        "gpus": 1,
+        "wall_seconds": [0.015147594, 0.015041893, 0.015270518, 0.015270719, 0.015000244, 0.014932004, 0.015707719, 0.015442525, 0.015039148, 0.016262704, 0.01734409]
+      },
+      {
+        "gpus": 2,
+        "wall_seconds": [0.009602082, 0.009553551, 0.009590631, 0.009387866, 0.00800159, 0.008403424, 0.007983546, 0.007989267, 0.008035895, 0.008026869, 0.008326267]
+      },
+      {
+        "gpus": 2,
+        "wall_seconds": [0.008307442, 0.008539102, 0.008379108, 0.008052497, 0.008307432, 0.007932419, 0.008062296, 0.007957306, 0.008000499, 0.008167126, 0.007928832]
+      },
+      {
+        "gpus": 1,
+        "wall_seconds": [0.014931343, 0.014913119, 0.015288783, 0.014953906, 0.014951902, 0.016020514, 0.020990311, 0.016990458, 0.018299416, 0.018136968, 0.016731376]
+      }
+    ]
+  },
+  "instrumented_single_gpu": {
+    "kernel_scope": "Two CUDA events bracketing only the pricing kernel in the same stream. Paired wall seconds include event instrumentation.",
+    "discarded_warmup_kernel_ms": 18.0892792,
+    "pairs": [
+      {
+        "wall_s": 0.018782705,
+        "kernel_ms": 17.6996479
+      },
+      {
+        "wall_s": 0.018761955,
+        "kernel_ms": 17.6995831
+      },
+      {
+        "wall_s": 0.018739052,
+        "kernel_ms": 17.7003841
+      },
+      {
+        "wall_s": 0.018166353,
+        "kernel_ms": 17.6723518
+      },
+      {
+        "wall_s": 0.017148378,
+        "kernel_ms": 15.9911356
+      },
+      {
+        "wall_s": 0.015121796,
+        "kernel_ms": 14.5056963
+      },
+      {
+        "wall_s": 0.015188672,
+        "kernel_ms": 14.4927359
+      }
+    ]
+  },
+  "pricing_controls": {
+    "estimates": {
+      "cpu_4_and_16_threads": {
+        "asian_price": 5.29714787664,
+        "asian_se": 0.00378200584114,
+        "european_price": 9.4069828138,
+        "european_se": 0.00688893538401,
+        "black_scholes": 9.41340338385,
+        "european_within_five_se": true
+      },
+      "one_and_two_gpus": {
+        "asian_price": 5.30142752389,
+        "asian_se": 0.00378482386088,
+        "european_price": 9.41751795062,
+        "european_se": 0.00689483347528,
+        "black_scholes": 9.41340338385,
+        "european_within_five_se": true
+      }
+    },
+    "self_checks": {
+      "cpu": {
+        "zero_volatility": true,
+        "one_step_asian_equals_european": true,
+        "european_within_five_standard_errors": true
+      },
+      "one_gpu": {
+        "zero_volatility": true,
+        "one_step_asian_equals_european": true,
+        "european_within_five_standard_errors": true
+      },
+      "two_gpus": {
+        "zero_volatility": true,
+        "one_step_asian_equals_european": true,
+        "european_within_five_standard_errors": true
+      }
+    }
+  },
+  "profilers": {
+    "nsight_systems": {
+      "paths": 262144,
+      "steps": 252,
+      "gpus": 1,
+      "kernel": "simulate",
+      "instances": 1,
+      "kernel_total_ns": 1163045,
+      "scope": "Separate one-launch trace; excluded from timing blocks."
+    },
+    "nsight_compute": {
+      "status": "ERR_NVGPUCTRPERM",
+      "hardware_counters": null
+    }
+  },
+  "source_sha256": {
+    "gpu.cu": "d34028ee61e8bebc5794c5a98b7c59eecb1f5f79912c7807055272d635c3e90c",
+    "cpu.cpp": "d6997f741936f126cfa3943f54e7e0fc7c2d853812594f6248368ffdcfc53b53",
+    "main.cpp": "5737ea8dde7d9add7afdddf470dca3efe8b5dce85cc4977400d170f1899c2b8f",
+    "model.hpp": "6f64c6364cd57bdf28af245fbf36ba414ae6fd42bebe91f3bf8f76cfc92eec86"
+  }
+}

@@ -15,6 +15,9 @@
 namespace {
 using Half = __half;
 
+// Repeating this byte makes finite negative half 0xbcbc, outside the ReLU output domain.
+constexpr unsigned short kOutputPoisonByte = 0xbc;
+
 void check(cudaError_t status, const char* operation) {
     if (status != cudaSuccess)
         throw std::runtime_error(std::string(operation) + ": " + cudaGetErrorString(status));
@@ -78,6 +81,16 @@ void check_host_oracle() {
         if (!same(oracle(half(c.input), half(c.bias)), half(c.expected)))
             throw std::runtime_error("host oracle failed known-answer case");
     std::cout << "Host FP16 oracle: 10 known-answer cases passed.\n";
+    const Half fill = __ushort_as_half(static_cast<unsigned short>(
+        (kOutputPoisonByte << 8) | kOutputPoisonByte));
+    const Half legacyFill = __ushort_as_half(0xffff);
+    const Half storedNaN = __ushort_as_half(0x7e01);
+    const Half expectedNaN = oracle(half(inf), half(-inf));
+    const float fillValue = __half2float(fill);
+    if (!std::isfinite(fillValue) || fillValue >= 0 || same(fill, expectedNaN) ||
+        !same(legacyFill, expectedNaN) || !same(storedNaN, expectedNaN))
+        throw std::runtime_error("output poison failed skipped-store control");
+    std::cout << "Output poison rejects an unwritten NaN lane and accepts a stored NaN.\n";
 }
 
 void require_status(cudaError_t actual, cudaError_t expected, const char* label) {
@@ -132,8 +145,9 @@ struct Fixture {
     void verify() {
         std::vector<Half> result(input.size());
         for (bool fused : {false, true}) {
-            // Poison output before each run: a missing store cannot simply reproduce the preceding result.
-            check(cudaMemsetAsync(out.ptr, 0xff, result.size()*sizeof(Half), stream), "poison output");
+            // Poison output before each path so an unwritten lane cannot match, even for expected NaNs.
+            check(cudaMemsetAsync(out.ptr, kOutputPoisonByte, result.size()*sizeof(Half), stream),
+                  "poison output");
             launch(fused);
             check(cudaMemcpyAsync(result.data(), out.ptr, result.size()*sizeof(Half), cudaMemcpyDeviceToHost, stream),
                   "read result");

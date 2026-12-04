@@ -1,0 +1,380 @@
+{
+  "pricer_source_sha256": "d34028ee61e8bebc5794c5a98b7c59eecb1f5f79912c7807055272d635c3e90c",
+  "source_file_sha256": {
+    "launch_probe.cu": "b7b9366706fc427472478a0ba59c9b6fd886be7d2216e8abfdc479f1dbbcf423",
+    "run_profile.py": "164867219d0bdd5b79f5c1e92448fba6300535a78ac5a3650745cfedfec79401"
+  },
+  "nvcc": [
+    "Cuda compilation tools, release 13.2, V13.2.86",
+    "Build cuda_13.2.r13.2/compiler.37953736_0"
+  ],
+  "ptxas_output": [
+    "ptxas info    : 218048 bytes gmem, 72 bytes cmem[3], 64 bytes cmem[4]",
+    "ptxas info    : Compiling entry function '_Z8simulateILj512EEv6ConfigmmdddP7Moments' for 'sm_80'",
+    "ptxas info    : Function properties for _Z8simulateILj512EEv6ConfigmmdddP7Moments",
+    "0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads",
+    "ptxas info    : Used 68 registers, used 1 barriers, 16384 bytes smem, 464 bytes cmem[0], 264 bytes cmem[2]",
+    "ptxas info    : Compiling entry function '_Z8simulateILj256EEv6ConfigmmdddP7Moments' for 'sm_80'",
+    "ptxas info    : Function properties for _Z8simulateILj256EEv6ConfigmmdddP7Moments",
+    "0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads",
+    "ptxas info    : Used 68 registers, used 1 barriers, 8192 bytes smem, 464 bytes cmem[0], 264 bytes cmem[2]",
+    "ptxas info    : Compiling entry function '_Z8simulateILj128EEv6ConfigmmdddP7Moments' for 'sm_80'",
+    "ptxas info    : Function properties for _Z8simulateILj128EEv6ConfigmmdddP7Moments",
+    "0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads",
+    "ptxas info    : Used 68 registers, used 1 barriers, 4096 bytes smem, 464 bytes cmem[0], 264 bytes cmem[2]"
+  ],
+  "observations": [
+    {
+      "type": "device",
+      "name": "NVIDIA A100-SXM4-80GB",
+      "cc_major": 8,
+      "cc_minor": 0,
+      "sm_count": 108,
+      "warp_size": 32,
+      "max_threads_per_sm": 2048,
+      "max_shared_per_sm": 167936,
+      "paths": 4194304,
+      "steps": 252,
+      "seed": 616
+    },
+    {
+      "type": "config",
+      "threads": 128,
+      "registers_per_thread": 68,
+      "static_shared_bytes": 4096,
+      "local_bytes_per_thread": 0,
+      "max_resident_blocks_per_sm": 7,
+      "grid_blocks": 1728,
+      "nsight_compute_calculator": {
+        "allocated_blocks": 7,
+        "sm_occupancy": 43.75,
+        "limiters": [
+          "REGISTERS"
+        ]
+      }
+    },
+    {
+      "type": "config",
+      "threads": 256,
+      "registers_per_thread": 68,
+      "static_shared_bytes": 8192,
+      "local_bytes_per_thread": 0,
+      "max_resident_blocks_per_sm": 3,
+      "grid_blocks": 864,
+      "nsight_compute_calculator": {
+        "allocated_blocks": 3,
+        "sm_occupancy": 37.5,
+        "limiters": [
+          "REGISTERS"
+        ]
+      }
+    },
+    {
+      "type": "config",
+      "threads": 512,
+      "registers_per_thread": 68,
+      "static_shared_bytes": 16384,
+      "local_bytes_per_thread": 0,
+      "max_resident_blocks_per_sm": 1,
+      "grid_blocks": 432,
+      "nsight_compute_calculator": {
+        "allocated_blocks": 1,
+        "sm_occupancy": 25.0,
+        "limiters": [
+          "REGISTERS"
+        ]
+      }
+    },
+    {
+      "type": "trial",
+      "round": 0,
+      "threads": 128,
+      "kernel_ms": 17.2870407,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 0,
+      "threads": 256,
+      "kernel_ms": 14.5974722,
+      "asian_price": 5.30142752389232,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 0,
+      "threads": 512,
+      "kernel_ms": 14.3970556,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061838
+    },
+    {
+      "type": "trial",
+      "round": 1,
+      "threads": 128,
+      "kernel_ms": 14.7504644,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 1,
+      "threads": 512,
+      "kernel_ms": 14.3662395,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061838
+    },
+    {
+      "type": "trial",
+      "round": 1,
+      "threads": 256,
+      "kernel_ms": 14.4944324,
+      "asian_price": 5.30142752389232,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 2,
+      "threads": 256,
+      "kernel_ms": 14.4927683,
+      "asian_price": 5.30142752389232,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 2,
+      "threads": 128,
+      "kernel_ms": 14.6896639,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 2,
+      "threads": 512,
+      "kernel_ms": 14.2773438,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061838
+    },
+    {
+      "type": "trial",
+      "round": 3,
+      "threads": 256,
+      "kernel_ms": 14.4675522,
+      "asian_price": 5.30142752389232,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 3,
+      "threads": 512,
+      "kernel_ms": 14.2769279,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061838
+    },
+    {
+      "type": "trial",
+      "round": 3,
+      "threads": 128,
+      "kernel_ms": 14.6896,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 4,
+      "threads": 512,
+      "kernel_ms": 14.2779837,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061838
+    },
+    {
+      "type": "trial",
+      "round": 4,
+      "threads": 128,
+      "kernel_ms": 14.6896963,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 4,
+      "threads": 256,
+      "kernel_ms": 14.4967041,
+      "asian_price": 5.30142752389232,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 5,
+      "threads": 512,
+      "kernel_ms": 14.3591356,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061838
+    },
+    {
+      "type": "trial",
+      "round": 5,
+      "threads": 256,
+      "kernel_ms": 14.4846401,
+      "asian_price": 5.30142752389232,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 5,
+      "threads": 128,
+      "kernel_ms": 14.7284164,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 6,
+      "threads": 128,
+      "kernel_ms": 14.7129278,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 6,
+      "threads": 256,
+      "kernel_ms": 14.512928,
+      "asian_price": 5.30142752389232,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 6,
+      "threads": 512,
+      "kernel_ms": 14.3654079,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061838
+    },
+    {
+      "type": "trial",
+      "round": 7,
+      "threads": 128,
+      "kernel_ms": 14.7154236,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 7,
+      "threads": 512,
+      "kernel_ms": 14.3621759,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061838
+    },
+    {
+      "type": "trial",
+      "round": 7,
+      "threads": 256,
+      "kernel_ms": 14.5004482,
+      "asian_price": 5.30142752389232,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 8,
+      "threads": 256,
+      "kernel_ms": 14.5048323,
+      "asian_price": 5.30142752389232,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 8,
+      "threads": 128,
+      "kernel_ms": 14.7133436,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 8,
+      "threads": 512,
+      "kernel_ms": 14.3529282,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061838
+    },
+    {
+      "type": "trial",
+      "round": 9,
+      "threads": 256,
+      "kernel_ms": 14.4931202,
+      "asian_price": 5.30142752389232,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 9,
+      "threads": 512,
+      "kernel_ms": 14.352704,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061838
+    },
+    {
+      "type": "trial",
+      "round": 9,
+      "threads": 128,
+      "kernel_ms": 14.7396803,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 10,
+      "threads": 512,
+      "kernel_ms": 14.3368959,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061838
+    },
+    {
+      "type": "trial",
+      "round": 10,
+      "threads": 128,
+      "kernel_ms": 14.7295675,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 10,
+      "threads": 256,
+      "kernel_ms": 14.5062084,
+      "asian_price": 5.30142752389232,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 11,
+      "threads": 512,
+      "kernel_ms": 14.3644476,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061838
+    },
+    {
+      "type": "trial",
+      "round": 11,
+      "threads": 256,
+      "kernel_ms": 14.5204477,
+      "asian_price": 5.30142752389232,
+      "european_price": 9.41751795061836
+    },
+    {
+      "type": "trial",
+      "round": 11,
+      "threads": 128,
+      "kernel_ms": 14.7365761,
+      "asian_price": 5.30142752389233,
+      "european_price": 9.41751795061836
+    }
+  ],
+  "ncu_version": "Version 2026.1.0.0 (build 37166530) (public-release)",
+  "ncu_launch_only_status": 1,
+  "ncu_launch_only_outcome": "ERR_NVGPUCTRPERM"
+}

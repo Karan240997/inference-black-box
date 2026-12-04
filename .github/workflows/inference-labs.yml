@@ -57,6 +57,16 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'numpy==1.26.4'
+      - name: Verify the portfolio risk model and published cuTile timings
+        working-directory: gpu-labs/cutile-scenario-pnl
+        run: |
+          python -m unittest -v test_reference
+          python verify_results.py gpu_results.json
+      - name: Verify Monte Carlo launch geometry, timing and price checks
+        run: python gpu-labs/asian-option-pricer/profile/verify_launch.py
+      - name: Verify CPU and GPU tree scoring results
+        working-directory: gpu-labs/boosted-tree-scoring
+        run: python verify.py a100-trees.json
       - name: Recompute published GPU compression statistics from raw trials
         working-directory: inference-labs/lossless-ingestion
         run: python check_gpu_results.py evidence/a100-nvcomp.json

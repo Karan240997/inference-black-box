@@ -10,6 +10,10 @@ The [CUDA and OpenMP option pricer](gpu-labs/asian-option-pricer/) includes sour
 
 The [lossless telemetry ingestion lab](inference-labs/lossless-ingestion/) compares three C++ codecs on structured counters and random inputs. Its [A100 comparison](inference-labs/lossless-ingestion/GPU_BENCHMARK.md) measures the same nvCOMP LZ4 codec with and without a CUDA preconditioner, including the cost of restoring the full input.
 
+The [cuTile scenario P&L lab](gpu-labs/cutile-scenario-pnl/) evaluates a million portfolio outcomes with a tiled matrix product. It compares the A100 implementation against cuBLAS at matched precision and checks how Cholesky-correlated shocks map to portfolio covariance.
+
+The [boosted-tree scoring lab](gpu-labs/boosted-tree-scoring/) compares the same 96-tree model on four CPU threads and an A100. Batch size and data transfers change which path is fastest for synthetic bond shocks.
+
 ## Developer tools
 
 The [RTL synthesis report server](developer-tools/rtl-synthesis-mcp/) gives an MCP client two read-only tools for comparing Yosys results. It checks that the RTL and synthesis inputs still match the recorded reports before returning a cell-count difference.

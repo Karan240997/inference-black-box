@@ -1,0 +1,814 @@
+{
+  "schema": 1,
+  "training_rows": 49152,
+  "train_seed": 830,
+  "holdout_seed": 831,
+  "rounds": 96,
+  "max_depth": 4,
+  "features": [
+    "tenor_years",
+    "base_rate_bp",
+    "base_spread_bp",
+    "rate_shock_bp",
+    "spread_shock_bp"
+  ],
+  "warmups": 4,
+  "repeats": 15,
+  "prediction_atol_bp": 0.001,
+  "prediction_rtol": 1e-06,
+  "holdout_mae_bp_of_par": 45.371735605513095,
+  "model_sha256": "bda22c5cbb94f3c90f2a770b8a231793ba81d38c05098f63932269a0df342efa",
+  "holdout_matrix_sha256": "dfa2f986133834397e81b518c738026ec99d6875adbc5c8eb86c674ce0672bc3",
+  "source_sha256": "1b50e37bea0830f6697726545cabb7143c342c3646040bdbb0db817fc4788710",
+  "environment": {
+    "cpu_model": "AMD EPYC 7742 64-Core Processor",
+    "cpu_threads": 4,
+    "allowed_logical_cpus": 128,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "sm": "80",
+    "cupy": "14.2.0",
+    "xgboost": "3.1.3",
+    "numpy": "2.5.4",
+    "cuda_driver": 13020,
+    "cuda_runtime": 13020,
+    "python": "3.12.3"
+  },
+  "batches": [
+    {
+      "rows": 1,
+      "max_abs_error_bp_vs_cpu": {
+        "gpu_resident": 0.000244140625,
+        "gpu_host_roundtrip": 0.000244140625
+      },
+      "trials": [
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 212.081,
+            "gpu_resident": 1552.907,
+            "gpu_host_roundtrip": 1470.852
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1412.211,
+            "gpu_host_roundtrip": 1445.875,
+            "cpu": 227.551
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 2166.067,
+            "cpu": 534.03,
+            "gpu_resident": 1637.276
+          }
+        },
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 225.527,
+            "gpu_resident": 1432.409,
+            "gpu_host_roundtrip": 1549.931
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1408.634,
+            "gpu_host_roundtrip": 1468.037,
+            "cpu": 230.135
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1469.99,
+            "cpu": 216.138,
+            "gpu_resident": 1385.18
+          }
+        },
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 220.768,
+            "gpu_resident": 1527.469,
+            "gpu_host_roundtrip": 1455.593
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1370.021,
+            "gpu_host_roundtrip": 1440.164,
+            "cpu": 224.745
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1451.195,
+            "cpu": 212.542,
+            "gpu_resident": 1361.084
+          }
+        },
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 211.16,
+            "gpu_resident": 1345.646,
+            "gpu_host_roundtrip": 1451.586
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1350.284,
+            "gpu_host_roundtrip": 1435.445,
+            "cpu": 217.401
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1441.426,
+            "cpu": 216.679,
+            "gpu_resident": 1364.311
+          }
+        },
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 212.843,
+            "gpu_resident": 1354.151,
+            "gpu_host_roundtrip": 1439.532
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1369.871,
+            "gpu_host_roundtrip": 1438.29,
+            "cpu": 219.635
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1444.902,
+            "cpu": 213.945,
+            "gpu_resident": 1354.773
+          }
+        }
+      ],
+      "median_us": {
+        "cpu": 217.401,
+        "gpu_resident": 1370.021,
+        "gpu_host_roundtrip": 1451.195
+      }
+    },
+    {
+      "rows": 256,
+      "max_abs_error_bp_vs_cpu": {
+        "gpu_resident": 0.0009765625,
+        "gpu_host_roundtrip": 0.0009765625
+      },
+      "trials": [
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 407.591,
+            "gpu_resident": 1272.277,
+            "gpu_host_roundtrip": 1439.433
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1358.009,
+            "gpu_host_roundtrip": 1426.808,
+            "cpu": 390.739
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1556.685,
+            "cpu": 388.605,
+            "gpu_resident": 1347.379
+          }
+        },
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 382.303,
+            "gpu_resident": 1348.05,
+            "gpu_host_roundtrip": 1421.449
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1342.349,
+            "gpu_host_roundtrip": 1427.119,
+            "cpu": 388.715
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1446.516,
+            "cpu": 389.376,
+            "gpu_resident": 1397.203
+          }
+        },
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 401.279,
+            "gpu_resident": 1529.503,
+            "gpu_host_roundtrip": 1415.958
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1334.384,
+            "gpu_host_roundtrip": 1422.48,
+            "cpu": 396.74
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1425.597,
+            "cpu": 3254.416,
+            "gpu_resident": 1333.792
+          }
+        },
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 380.871,
+            "gpu_resident": 1334.163,
+            "gpu_host_roundtrip": 1411.449
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1341.297,
+            "gpu_host_roundtrip": 1411.74,
+            "cpu": 383.716
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1422.39,
+            "cpu": 382.504,
+            "gpu_resident": 1333.833
+          }
+        },
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 390.768,
+            "gpu_resident": 1331.218,
+            "gpu_host_roundtrip": 1420.587
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1330.085,
+            "gpu_host_roundtrip": 1404.567,
+            "cpu": 392.672
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1418.984,
+            "cpu": 392.392,
+            "gpu_resident": 1331.338
+          }
+        }
+      ],
+      "median_us": {
+        "cpu": 390.739,
+        "gpu_resident": 1334.384,
+        "gpu_host_roundtrip": 1422.39
+      }
+    },
+    {
+      "rows": 8192,
+      "max_abs_error_bp_vs_cpu": {
+        "gpu_resident": 0.001708984375,
+        "gpu_host_roundtrip": 0.001708984375
+      },
+      "trials": [
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 2474.53,
+            "gpu_resident": 1339.504,
+            "gpu_host_roundtrip": 1421.86
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1328.713,
+            "gpu_host_roundtrip": 1415.427,
+            "cpu": 2521.539
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1429.954,
+            "cpu": 2461.155,
+            "gpu_resident": 1337.73
+          }
+        },
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 2455.064,
+            "gpu_resident": 1317.422,
+            "gpu_host_roundtrip": 1421.349
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1328.312,
+            "gpu_host_roundtrip": 1452.798,
+            "cpu": 2483.086
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1429.584,
+            "cpu": 2473.318,
+            "gpu_resident": 1326.349
+          }
+        },
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 2470.502,
+            "gpu_resident": 1315.348,
+            "gpu_host_roundtrip": 1420.847
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1328.082,
+            "gpu_host_roundtrip": 1423.362,
+            "cpu": 2505.168
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1527.509,
+            "cpu": 2461.866,
+            "gpu_resident": 1506.209
+          }
+        },
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 2424.497,
+            "gpu_resident": 1321.31,
+            "gpu_host_roundtrip": 1802.65
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1308.405,
+            "gpu_host_roundtrip": 1415.187,
+            "cpu": 2472.096
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1401.591,
+            "cpu": 2468.098,
+            "gpu_resident": 1305.5
+          }
+        },
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 2413.374,
+            "gpu_resident": 1301.171,
+            "gpu_host_roundtrip": 1405.238
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1314.366,
+            "gpu_host_roundtrip": 1387.123,
+            "cpu": 2440.025
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1392.885,
+            "cpu": 2456.376,
+            "gpu_resident": 1313.645
+          }
+        }
+      ],
+      "median_us": {
+        "cpu": 2468.098,
+        "gpu_resident": 1321.31,
+        "gpu_host_roundtrip": 1421.349
+      }
+    },
+    {
+      "rows": 65536,
+      "max_abs_error_bp_vs_cpu": {
+        "gpu_resident": 0.001708984375,
+        "gpu_host_roundtrip": 0.001708984375
+      },
+      "trials": [
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 17450.397,
+            "gpu_resident": 1356.486,
+            "gpu_host_roundtrip": 1563.397
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1359.762,
+            "gpu_host_roundtrip": 1554.491,
+            "cpu": 17533.824
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1570.501,
+            "cpu": 17607.975,
+            "gpu_resident": 1375.611
+          }
+        },
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 17659.032,
+            "gpu_resident": 1384.479,
+            "gpu_host_roundtrip": 1586.331
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1379.72,
+            "gpu_host_roundtrip": 1572.474,
+            "cpu": 17748.961
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1565.03,
+            "cpu": 17439.316,
+            "gpu_resident": 1361.616
+          }
+        },
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 17429.217,
+            "gpu_resident": 1356.656,
+            "gpu_host_roundtrip": 1558.779
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1368.769,
+            "gpu_host_roundtrip": 1558.138,
+            "cpu": 17540.577
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1564.9,
+            "cpu": 17457.039,
+            "gpu_resident": 1377.034
+          }
+        },
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 17684.449,
+            "gpu_resident": 1382.615,
+            "gpu_host_roundtrip": 1580.48
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1374.59,
+            "gpu_host_roundtrip": 1593.854,
+            "cpu": 18012.871
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 2628.772,
+            "cpu": 18143.778,
+            "gpu_resident": 2004.051
+          }
+        },
+        {
+          "order": [
+            "cpu",
+            "gpu_resident",
+            "gpu_host_roundtrip"
+          ],
+          "time_us": {
+            "cpu": 17566.766,
+            "gpu_resident": 1660.36,
+            "gpu_host_roundtrip": 1783.043
+          }
+        },
+        {
+          "order": [
+            "gpu_resident",
+            "gpu_host_roundtrip",
+            "cpu"
+          ],
+          "time_us": {
+            "gpu_resident": 1387.734,
+            "gpu_host_roundtrip": 1566.452,
+            "cpu": 17564.282
+          }
+        },
+        {
+          "order": [
+            "gpu_host_roundtrip",
+            "cpu",
+            "gpu_resident"
+          ],
+          "time_us": {
+            "gpu_host_roundtrip": 1651.063,
+            "cpu": 17560.475,
+            "gpu_resident": 1402.202
+          }
+        }
+      ],
+      "median_us": {
+        "cpu": 17564.282,
+        "gpu_resident": 1377.034,
+        "gpu_host_roundtrip": 1570.501
+      }
+    }
+  ]
+}

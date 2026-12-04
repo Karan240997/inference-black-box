@@ -65,3 +65,5 @@ Each measurement covers a complete pricing call, including RNG, path evolution, 
 The path follows geometric Brownian motion with zero dividends, constant interest rate and volatility. Monitoring occurs after every step and includes maturity. The initial spot is excluded. Each path retains only its current spot and running sum. The terminal spot supplies the European control.
 
 OpenMP uses deterministic 1,024-path blocks with per-path SplitMix64 and Box–Muller draws. CUDA assigns each global path ID a cuRAND Philox subsequence. Each device simulates a disjoint path range, reduces the payoff sums and squared sums within each 256-thread block, and returns block totals to the host. The GPU sample remains fixed when the number of devices changes. CPU and CUDA use different draws, so their means are checked using the combined sampling error. [CPU implementation](cpu.cpp) · [CUDA implementation](gpu.cu)
+
+[Launch-width study](profile/) compares the 128-, 256- and 512-thread variants using hardware timings and the Nsight Compute Occupancy Calculator.

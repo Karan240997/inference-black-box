@@ -14,3 +14,7 @@ These small experiments address six decisions an inference engineer faces when d
 [Hugging Face capture matrix](export-guard/hf-matrix/) extends the graph-export study to BERT, RoBERTa, DistilBERT, OPT and GPT-2. The harness checks four held-out shapes per model.
 
 The GPU path includes optional parity checks and a CUDA-event timing harness. Published measurements include CPU numerics and timing, interpreter verification and offline code generation. On-device timings require a physical GPU.
+
+## Input preparation
+
+[Lossless telemetry ingestion](lossless-ingestion/) compares frame-local bitpacking with DEFLATE on original rows and on delta byte planes. Rebuild the CPU tests, inspect all 60 measured cases, or compile the separate CUDA transform.

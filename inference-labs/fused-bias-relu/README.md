@@ -32,3 +32,13 @@ The host reference check runs on a CPU machine with a CUDA build environment. Th
 CUDA 13.1.115 compiled the kernel offline for SM80, SM90 and SM100. The SM80 vectorized PTX contains packed half-precision addition and NaN-propagating maximum in the same kernel. The executable passed ten host FP16 known-answer cases. GPU correctness fixtures and timing remain available to run on hardware.
 
 The implementation uses aligned `__half2` loads and stores for even row widths and a scalar fallback for odd widths or offset pointers. The device checks include numerical edge cases, misaligned views and a shape larger than the grid's row limit. After parity checks on the actual workload, the benchmark warms each path 20 times, alternates the order across 100 matched samples, and reports median and p95 microseconds alongside the GPU and driver versions.
+
+### Why the correctness check fills the output first
+
+Before each path, the check fills the final output buffer with a finite negative
+FP16 value. ReLU can produce zero, positive values, or NaN, so any unchanged lane
+fails comparison with the host reference. An all-ones fill is itself NaN and
+would hide an unwritten lane where NaN is expected. The host check verifies that
+control and still accepts a real NaN with a different bit pattern. This guards
+the final output buffer, not writes to the unfused intermediate, and does not
+indicate a known missing store in either kernel.

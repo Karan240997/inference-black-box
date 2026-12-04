@@ -35,6 +35,10 @@ script is unavailable.
    39/40 on time and show the same first-token p95. The comparison is scenario
    evidence, not a claim that one policy universally wins.
 
+![Worker-loss replay of 72 offers. FIFO delivered 17 on time and 29 late, with 26 receiving no token by the cutoff. Deadline-aware admission delivered 42 on time and zero late, leaving 30 without a token.](images/worker-loss-outcomes.svg)
+
+Counts come from the [seed-23 browser fixture](../web/replays.json) at the 2,800 ms cutoff. A token delivered late still enters the p95 sample.
+
 ## Use in review
 
 - **If p95 goes down, ask who disappeared from its denominator.** Use offered
@@ -58,3 +62,41 @@ from the repository. The test disables networking and exercises the bundled
 app at desktop and mobile widths. Set `CHROMIUM_BINARY` to an existing Chromium
 executable if the runner uses one, or `SCREENSHOT_DIR` to a preexisting directory
 to capture the tested pages.
+
+## Scheduling and measurement rules
+
+- Both schedulers have the same bounded queue and worker slots. FIFO starts requests in arrival order. The deadline policy admits work predicted to reach a first token in time, orders feasible requests by deadline, and promotes the oldest feasible request once it reaches the aging threshold. A worker remains occupied until decode completes. Dispatch follows all events at the same timestamp.
+- An interrupted attempt may retry once through the queue before a first visible token. After that token, losing a worker marks a failed stream. Request IDs group attempts, and stale emissions from an abandoned attempt cannot create another visible token.
+- The reducer deduplicates events and applies an inclusive event-time cutoff. On-time delivery includes a token exactly at the deadline. P95 uses nearest rank among requests with a first token; a request still queued stays in offered load. Oldest waiting age is measured at the cutoff. A stream can meet its first-token deadline and later fail.
+- In the seed-23 worker-loss case, FIFO versus deadline scheduling delivered on-time tokens to 14/57 versus 34/57 standard requests and 3/15 versus 8/15 premium requests. A regression fixture reverses the percentile ranking: p95 of 150 ms with 2/4 on time, versus 190 ms with 3/4 on time. Check the denominator before picking a policy.
+
+### Sensitivity to early service estimates
+
+Run these commands from the repository root. Each pair shares arrivals and actual service durations. Only the estimate available at admission changes.
+
+```sh
+python3 -m inference_black_box.bench --scenario worker_loss --seeds 50
+python3 -m inference_black_box.bench --scenario baseline --seeds 50 --estimate-bps 10000 13000 20000
+```
+
+| Worker-loss seeds 0–49 | Median change in on-time first tokens vs. FIFO |
+| --- | ---: |
+| Prefill underestimated by 30% | +30.56 percentage points |
+| Exact estimate | +34.72 percentage points |
+| Prefill overestimated by 30% | +33.33 percentage points |
+
+With the low estimate, the deadline policy delivered 129 late first tokens across the 50 outage seeds. In steady traffic, exact estimates tied FIFO in all 50 seeds. With estimates 30% too high, deadline admission lost 20 seeds and tied 30. These paired simulations test sensitivity within one fixture family. Real serving would also need calibrated service distributions, concurrent batching, KV-cache limits and tenant-level SLOs.
+
+### Optional Kafka and SQLite recovery check
+
+Use a disposable local Kafka broker with topic creation and deletion enabled. The probe creates and removes its own topic and temporary database. From the repository root:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-kafka.txt
+.venv/bin/python -m inference_black_box.kafka_probe check --bootstrap 127.0.0.1:9092
+```
+
+The probe delivers synthetic events out of order and duplicates one at a new offset. It kills the consumer after SQLite's second commit but before its Kafka offset acknowledgment. On restart, it reconsumes that prefix and compares the entire projection to the direct simulator result. Duplicate bytes are idempotent, conflicting bytes roll back, and an incomplete prefix cannot be read as complete. This exercises at-least-once delivery to an idempotent sink on a single local partition. The browser continues to use the generated fixture.
+
+For the independent experiment that separates first text from first **visible** text, see the [streaming probe](stream-probe.md).

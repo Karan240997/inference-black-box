@@ -1,8 +1,26 @@
 # Lossless compression for an eight-channel telemetry feed
 
-A collector receives eight 32-bit counters at each timestamp. Should it compress the rows as they arrive, or rearrange them first? On a deterministic 4,194,720-byte counter stream, conventional DEFLATE stored 1,881,500 bytes. Encoding the differences between adjacent samples in the fewest bits needed per field stored 394,739 bytes. On uniformly random integers, the same bitpacker expanded the input by 429 bytes. The shape of the data determines which result is relevant.
+A collector receives eight 32-bit counters per timestamp. Compressing those words in arrival order makes small increments hard for a byte-oriented codec to exploit. This lab tests two reversible alternatives: group the bytes of field-by-field deltas, or pack each field's deltas into a fixed number of bits. Every measured decode must reconstruct every input word, including counters that wrap around.
 
-This lab implements a CPU encoder and decoder in C++17 and a CUDA C++ transform for device-resident records. [The A100 benchmark](GPU_BENCHMARK.md) compares direct nvCOMP LZ4 against the same codec after the transform. On 128 MiB of structured counters, the stored size fell from 134,029,814 bytes to 19,423,619, while decode and reconstruction slowed from 48.79 to 9.17 GB/s. The table below records the separate CPU experiments.
+| What matters to the collector | Observed result on synthetic counters | Evidence |
+| --- | --- | --- |
+| Smallest CPU encoding | Delta byte planes + DEFLATE stored **324,902 bytes** out of 4,194,720 (12.91×). Direct DEFLATE stored 1,881,500 bytes (2.23×). | [CPU trials](results.csv) |
+| Fastest single-worker CPU encoding | Bitpacking encoded **2,555 MiB/s** at 10.63×. Byte planes + DEFLATE encoded 130 MiB/s at 12.91×. | [Median calculation](summarize.py) |
+| Device-resident compression on one A100 | Adding delta byte planes to nvCOMP LZ4 shrank the stored stream **from 134.0 MB to 19.4 MB** on 128 MiB of input. Encode rose from 6.09 to 6.81 GB/s. Decode and reconstruction fell from 48.79 to 9.17 GB/s. | [GPU comparison and timing boundaries](GPU_BENCHMARK.md) |
+
+Both experiments include uniformly random 32-bit words as a control. Every CPU and GPU pipeline expanded that input. The CPU and GPU runs use different input sizes, framing and codecs, so their rates serve separate comparisons.
+
+## Check the published results
+
+From the repository root, run these commands with Python 3 and NumPy. The GPU report can be checked on a CPU.
+
+```sh
+cd inference-labs/lossless-ingestion
+python3 summarize.py < results.csv
+python3 check_gpu_results.py evidence/a100-nvcomp.json
+```
+
+The CPU summarizer groups 60 observations by input, codec and worker count. The GPU checker verifies the report against the source and fixture hashes, raw sizes, and seven trials per dataset. To collect fresh measurements, use the [CPU build instructions](#reproduce-on-a-cpu) or the [GPU environment and command](GPU_BENCHMARK.md#reproduce).
 
 ## Where the bytes go
 
@@ -21,7 +39,7 @@ flowchart TD
 
 The first path preserves row order. The second takes differences down each field and lays out the low bytes of successive differences together, then the next byte, and so on. For slowly changing counters, upper byte planes contain long runs of zeroes. The third path chooses one bit width for each field in each frame. It emits the initial word plus the packed differences, with no DEFLATE pass. Using unsigned arithmetic makes counter wraparound reversible. A single large jump can force a wide encoding for its entire field in that frame.
 
-## Results
+## CPU measurements
 
 Each input has 131,085 rows of eight fields, or 32 full frames and a 13-row tail. Each frame includes the mode and row count. The byte totals include codec headers and padding. Callers supply frame lengths separately. Network, file, transport framing, and device transfers are outside the experiment.
 
@@ -42,7 +60,7 @@ The host reported AMD EPYC 9V74 with nine logical CPUs visible to this process. 
 
 ## Reproduce on a CPU
 
-Install a C++17 compiler and zlib development headers (zlib 1.2.9 or newer for `uncompress2`). Python 3 is needed only for the CSV summary.
+From the lab directory above, use a C++17 compiler and zlib development headers (zlib 1.2.9 or newer for `uncompress2`). Python 3 is needed only for the CSV summary.
 
 ```sh
 mkdir -p build
@@ -54,9 +72,9 @@ python3 summarize.py < build/my-results.csv
 
 The correctness suite covers 63 pattern/length combinations, all 33 bit widths from 0 to 32, one byte-layout fixture, and 12 malformed frames. Cases include wraparound, constant fields, random values and partial blocks. The stored [raw CPU trials](results.csv) contain 60 observations across two datasets, three representations, two worker counts, and five repetitions.
 
-## What the CUDA kernel does
+## CUDA implementation
 
-The optional [CUDA implementation](delta_planes.cu) covers the delta/byte-plane transform. A block loads 32 rows of eight fields into shared memory. After a block barrier, each warp reads one field, differences adjacent samples, and writes 32 contiguous bytes at a time into each byte plane. The first row of a tile reads its predecessor from global memory when needed. The final tile handles partial rows.
+The [CUDA kernel](delta_planes_kernel.cuh) and its [standalone verifier](delta_planes.cu) implement and check the delta/byte-plane transform. A block loads 32 rows of eight fields into shared memory. After a block barrier, each warp reads one field, differences adjacent samples, and writes 32 contiguous bytes at a time into each byte plane. The first row of a tile reads its predecessor from global memory when needed. The final tile handles partial rows.
 
 The device-check executable compiled for `sm_80`, `sm_90`, and `sm_100`; it subsequently passed all eight device/CPU checks on an A100-SXM4-80GB. The [nvCOMP study](GPU_BENCHMARK.md) reports full-pipeline timings, an event-timed kernel comparison with a device copy, and exact validation on 128 MiB inputs. Build the standalone verifier with:
 
@@ -68,4 +86,4 @@ nvcc -std=c++17 -O3 -gencode arch=compute_80,code=sm_80 \
 ./build/delta_planes
 ```
 
-The CUDA test compares every output byte against an independent host reference for sizes from one through 4,096 rows, including tile boundaries. It runs the transform only. The encoder and decoder in the main benchmark run entirely on the CPU.
+The CUDA test compares every output byte against an independent host reference for sizes from one through 4,096 rows, including tile boundaries. It runs the transform only. [benchmark.cpp](benchmark.cpp) runs the three CPU codecs. [gpu_nvcomp.py](gpu_nvcomp.py) runs the direct and transformed nvCOMP pipelines on the GPU.

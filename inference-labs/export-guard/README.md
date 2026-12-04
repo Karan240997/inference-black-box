@@ -9,7 +9,7 @@ A graph can capture successfully at the example shape and still specialize a bra
 | [Bundle builder](export_guard/bundle.py) | Strict capture, FX operator inventory, symbolic constraints, checkpoint round trip, numerical gate, atomic promotion |
 | [Request contract](export_guard/contract.py) | Independent batch and sequence bounds, with a larger bounded eager region |
 | [Regression tests](tests/test_export_guard.py) | Constraint failure, corruption, version mismatch, contract enforcement, and route accuracy |
-| [CPU workflow](.github/workflows/check.yml) | Portable workflow definition for the CPU tests and demo |
+| [Active GitHub Actions workflow](../../.github/workflows/inference-labs.yml) | The `export` job runs the decoder tests and demo. The `model-fixtures` job reruns the five-family matrix on CPU. The [standalone workflow template](.github/workflows/check.yml) travels with the lab. |
 
 ## Hugging Face coverage
 

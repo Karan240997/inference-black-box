@@ -1,5 +1,7 @@
 # Fused FP16 bias + ReLU in CUDA C++
 
+This public CUDA implementation is a 2026 re-implementation of the bias–ReLU fusion experiment. The timing harness, host reference and current verification results below apply to this version.
+
 A feed-forward projection produces a row-major matrix. Each row needs the same bias vector and a ReLU. Two separate kernels write the bias-adjusted activation to scratch and read it back for ReLU. The fused kernel applies both operations before writing the output.
 
 | Start here | What to inspect |

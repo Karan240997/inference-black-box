@@ -1,22 +1,54 @@
 # Arithmetic Asian option pricing on CPU and CUDA
 
-Price an arithmetic-average Asian call with FP64 Monte Carlo. The C++17/OpenMP and CUDA implementations run the same financial model. The timing harness reports every measured call, the estimated price, its standard error, and a European Black–Scholes control.
+For a one-year arithmetic-average Asian call, **4,194,304 FP64 paths × 252 observations** took **15.65 ms on one A100 and 8.19 ms on two**. Each device simulated a disjoint range of paths. Adding the second GPU preserved the draws and cut wall time by 47.6%.
 
-On one host with an AMD EPYC 7742 and two 80 GB A100 SXM4 GPUs, moving from one GPU to two reduced the full call from **15.65 ms to 8.19 ms** for 4,194,304 paths and 252 monitoring dates. The longer repeat used four blocks in one-, two-, two-, one-GPU order. The full numerical and timing analysis includes a shorter experiment that initially gave a higher speedup. [Benchmark walkthrough](../../docs/asian-option-pricing-scaling.md) · [Machine-readable evidence](evidence/a100-results.json)
+## Results and timing boundaries
 
-## Run the CPU checks
+One host supplied an AMD EPYC 7742 and two NVIDIA A100-SXM4-80GB GPUs. Both protocols used the same contract, path count and seed (616). Each time below covers the complete pricing call, including allocation, random-number generation, simulation, copying block totals back, final aggregation and teardown.
 
-Use Linux, CMake 3.18+ and a C++17 compiler supporting OpenMP. From this directory:
+| Question | Measurement | Interpretation |
+| --- | --- | --- |
+| How did the fixed workload scale? | 1 A100 **15.65 ms**, 2 A100s **8.19 ms** | **1.91×**, or 95.5% two-GPU efficiency. Four blocks in 1–2–2–1 order, each with 10 warm-ups and 11 timed calls. Each device count uses the median of its two block medians. |
+| How did the two implementations compare? | 16 OpenMP threads **1,917.10 ms**, 1 A100 **21.82 ms** | **87.9×** in a separate comparison with one warm-up and three timed calls per configuration. CPU used SplitMix64 with Box–Muller; CUDA used cuRAND Philox. |
+| Did they price the same contract? | CPU **5.29715 ± 0.00378**, CUDA **5.30143 ± 0.00378** | Each ± is one sampling standard error. The two independent estimates differ by **0.80 combined standard errors**. One and two GPUs returned the same printed prices. |
+
+The two adjacent scaling comparisons gave 1.83× and 1.99×. A separate kernel-only sweep found that 512 threads per block reduced median CUDA-event time to 14.36 ms versus 14.72 ms at 128 threads, even as theoretical occupancy fell. The host denied Nsight Compute hardware-counter access. The sweep reports the occupancy **calculator** result and actual CUDA-event timings. [Raw wall times and prices](evidence/a100-results.json) · [Scaling walkthrough](../../docs/asian-option-pricing-scaling.md) · [Launch study and raw trials](profile/)
+
+## How one path becomes a price
+
+The workload starts at a spot and strike of 100 with a 3% annual rate, 20% volatility and zero dividends. Each geometric Brownian path keeps a running sum over the 252 observations after time zero. The Asian payoff uses their arithmetic mean. A second payoff uses the final spot for a European call with a known Black–Scholes value.
+
+```mermaid
+flowchart TD
+    P["Global path IDs and seed"] --> A["GPU 0: simulate its path range"]
+    P --> B["GPU 1: simulate its path range"]
+    A --> R["Copy per-block discounted payoff sums and squared sums"]
+    B --> R
+    R --> H["Host: estimate price and sampling error"]
+    H --> C["Check the European estimate against Black–Scholes"]
+```
+
+Each GPU path ID selects a Philox subsequence independently of device assignment. Host workers launch both GPUs concurrently and merge block totals, so the GPUs exchange no path data. The CPU implementation assigns 1,024-path blocks to OpenMP workers. [CUDA source](gpu.cu) · [CPU source](cpu.cpp)
+
+## Verify without a GPU
+
+From this directory, Python 3 can recalculate the recorded medians, prices and launch-width results and check the measured source hashes:
+
+```bash
+python3 evidence/verify_results.py --source-dir .
+python3 profile/verify_launch.py
+```
+
+To run the CPU implementation, use Linux, CMake 3.18+ and a C++17 compiler with OpenMP:
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DENABLE_CUDA=OFF
 cmake --build build -j
 ctest --test-dir build --output-on-failure
 OMP_NUM_THREADS=4 build/option_pricer --paths 65536 --steps 64 --seed 616
-python3 evidence/verify_results.py --source-dir .
 ```
 
-The self-test exercises a deterministic zero-volatility payoff, one observation at maturity and the European call's analytic price. The verifier independently recomputes the published statistics from recorded data and checks the measured source hashes. It runs without a GPU.
+The self-test checks a zero-volatility path, a single monitoring date at maturity and a European price against Black–Scholes.
 
 ## Repeat the hardware experiment
 
@@ -59,11 +91,3 @@ PY
 ```
 
 Each measurement covers a complete pricing call, including RNG, path evolution, allocation, launch, device-to-host transfer of block sums, final aggregation and teardown. The timed repeats reuse the seed. To isolate the pricing kernel, `python3 add_events.py . ../asian-option-pricer-events` creates a separate source tree instrumented with CUDA events. Build it with the same options, run the one-GPU case with one warm-up and seven repeats, and discard the first stderr event marker. Each remaining marker pairs with the same-position wall-time sample in stdout.
-
-## Model and implementation
-
-The path follows geometric Brownian motion with zero dividends, constant interest rate and volatility. Monitoring occurs after every step and includes maturity. The initial spot is excluded. Each path retains only its current spot and running sum. The terminal spot supplies the European control.
-
-OpenMP uses deterministic 1,024-path blocks with per-path SplitMix64 and Box–Muller draws. CUDA assigns each global path ID a cuRAND Philox subsequence. Each device simulates a disjoint path range, reduces the payoff sums and squared sums within each 256-thread block, and returns block totals to the host. The GPU sample remains fixed when the number of devices changes. CPU and CUDA use different draws, so their means are checked using the combined sampling error. [CPU implementation](cpu.cpp) · [CUDA implementation](gpu.cu)
-
-[Launch-width study](profile/) compares the 128-, 256- and 512-thread variants using hardware timings and the Nsight Compute Occupancy Calculator.

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="640.8pt" height="178.56pt" viewBox="0 0 640.8 178.56" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Worker-loss replay, seed 23: outcomes at 2,800 ms</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Worker-loss replay, seed 23: outcomes at 2,800 ms</dc:title>
+    <dc:description>Of 72 offers, FIFO delivers 17 on time and 29 late, with 26 receiving no first token by the cutoff. Deadline-aware scheduling delivers 42 on time and none late, with 30 receiving no first token.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 178.56 
+L 640.8 178.56 
+L 640.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 121.752 53.185371 
+L 239.766 53.185371 
+L 239.766 75.717943 
+L 121.752 75.717943 
+z
+" clip-path="url(#pa7be71294f)" style="fill: #126459; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 239.766 53.185371 
+L 441.084 53.185371 
+L 441.084 75.717943 
+L 239.766 75.717943 
+z
+" clip-path="url(#pa7be71294f)" style="fill: #c7751d; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 441.084 53.185371 
+L 621.576 53.185371 
+L 621.576 75.717943 
+L 441.084 75.717943 
+z
+" clip-path="url(#pa7be71294f)" style="fill: #dce1e6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 121.752 95.699657 
+L 413.316 95.699657 
+L 413.316 118.232229 
+L 121.752 118.232229 
+z
+" clip-path="url(#pa7be71294f)" style="fill: #126459; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 413.316 95.699657 
+L 621.576 95.699657 
+L 621.576 118.232229 
+L 413.316 118.232229 
+z
+" clip-path="url(#pa7be71294f)" style="fill: #dce1e6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #172c38" x="112.7274" y="67.48697" transform="rotate(-0 112.7274 67.48697)">FIFO</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="180.759" y="67.762907" transform="rotate(-0 180.759 67.762907)">17</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #142731" x="340.425" y="67.762907" transform="rotate(-0 340.425 67.762907)">29</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #142731" x="531.33" y="67.762907" transform="rotate(-0 531.33 67.762907)">26</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #172c38" x="112.7274" y="110.001255" transform="rotate(-0 112.7274 110.001255)">Deadline-aware</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="267.534" y="110.277193" transform="rotate(-0 267.534 110.277193)">42</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #142731" x="517.446" y="110.277193" transform="rotate(-0 517.446 110.277193)">30</text>
+   </g>
+  </g>
+  <g id="text_8">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172c38" x="11.5344" y="16.638262" transform="rotate(-0 11.5344 16.638262)">Where the 72 offered requests went</text>
+  </g>
+  <g id="legend_1">
+   <g id="patch_7">
+    <path d="M 20.0844 163.570297 
+L 31.4844 163.570297 
+L 31.4844 156.920297 
+L 20.0844 156.920297 
+z
+" style="fill: #126459"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="39.0844" y="163.570297" transform="rotate(-0 39.0844 163.570297)">First token on time</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 146.991041 163.570297 
+L 158.391041 163.570297 
+L 158.391041 156.920297 
+L 146.991041 156.920297 
+z
+" style="fill: #c7751d"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="165.991041" y="163.570297" transform="rotate(-0 165.991041 163.570297)">First token late</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 255.61315 163.570297 
+L 267.01315 163.570297 
+L 267.01315 156.920297 
+L 255.61315 156.920297 
+z
+" style="fill: #dce1e6"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="274.61315" y="163.570297" transform="rotate(-0 274.61315 163.570297)">No first token by cutoff</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa7be71294f">
+   <rect x="121.752" y="41.0688" width="499.824" height="89.28"/>
+  </clipPath>
+ </defs>
+</svg>

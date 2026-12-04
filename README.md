@@ -10,6 +10,10 @@ The [CUDA and OpenMP option pricer](gpu-labs/asian-option-pricer/) includes sour
 
 The [lossless telemetry ingestion lab](inference-labs/lossless-ingestion/) compares three C++ codecs on structured counters and random inputs. It includes the recorded CPU trials and a CUDA byte-plane transform with offline compilation checks.
 
+## Developer tools
+
+The [RTL synthesis report server](developer-tools/rtl-synthesis-mcp/) gives an MCP client two read-only tools for comparing Yosys results. It checks that the RTL and synthesis inputs still match the recorded reports before returning a cell-count difference.
+
 ## Model inference experiments
 
 [How to ship a PyTorch export when prompts change shape](docs/pytorch-export-shape-contracts.md) follows a decoder from export to serving, with architecture diagrams, runnable mask failures, and a rollback decision.

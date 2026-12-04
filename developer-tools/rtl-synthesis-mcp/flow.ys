@@ -1,0 +1,7 @@
+read_verilog adders.v
+hierarchy -top TOP_MODULE
+proc
+opt
+techmap
+opt
+tee -o stats.json stat -json

@@ -1,0 +1,7 @@
+read_verilog adders.v
+proc
+opt
+equiv_make add_operator add_ripple miter
+hierarchy -top miter
+equiv_simple
+equiv_status -assert

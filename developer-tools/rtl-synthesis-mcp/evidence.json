@@ -1,0 +1,100 @@
+{
+  "equivalence": "passed",
+  "format": 1,
+  "input_sha256": {
+    "equiv.ys": "45de59a40b568ff4e973e51c53c6c2be6c916a09a5f9fed9da43bfd9599e4b59",
+    "flow.ys": "8bc9ef3e2e88fbcffea7336ba66dd3c6ed399742e9e32f3dca5da771e8dcc653",
+    "rtl/adders.v": "c4a1e92a36f2ded130dc1a60b9f90651388c46cf348f97e5231415d835ba0fae"
+  },
+  "proven_bits": 9,
+  "report_sha256": {
+    "operator": "71cb050dc72ba5b507aeb535a516f8bccde0b26e47ddc9cb306e771ae3048976",
+    "ripple": "0d7e02e9a6a3b95718e41d3d6a0ccff5d8ebae1b4925bd9566648f4c287b9927"
+  },
+  "reports": {
+    "operator": {
+      "creator": "Yosys 0.71 (git sha1 b4c586fd3)",
+      "design": {
+        "num_cells": 49,
+        "num_cells_by_type": {
+          "$_AND_": 23,
+          "$_OR_": 11,
+          "$_XOR_": 15
+        },
+        "num_memories": 0,
+        "num_memory_bits": 0,
+        "num_port_bits": 25,
+        "num_ports": 3,
+        "num_processes": 0,
+        "num_pub_wire_bits": 25,
+        "num_pub_wires": 3,
+        "num_submodules": 0,
+        "num_wire_bits": 71,
+        "num_wires": 25
+      },
+      "invocation": "stat -json ",
+      "modules": {
+        "\\add_operator": {
+          "num_cells": 49,
+          "num_cells_by_type": {
+            "$_AND_": 23,
+            "$_OR_": 11,
+            "$_XOR_": 15
+          },
+          "num_memories": 0,
+          "num_memory_bits": 0,
+          "num_port_bits": 25,
+          "num_ports": 3,
+          "num_processes": 0,
+          "num_pub_wire_bits": 25,
+          "num_pub_wires": 3,
+          "num_submodules": 0,
+          "num_wire_bits": 71,
+          "num_wires": 25
+        }
+      }
+    },
+    "ripple": {
+      "creator": "Yosys 0.71 (git sha1 b4c586fd3)",
+      "design": {
+        "num_cells": 37,
+        "num_cells_by_type": {
+          "$_AND_": 15,
+          "$_OR_": 7,
+          "$_XOR_": 15
+        },
+        "num_memories": 0,
+        "num_memory_bits": 0,
+        "num_port_bits": 25,
+        "num_ports": 3,
+        "num_processes": 0,
+        "num_pub_wire_bits": 42,
+        "num_pub_wires": 12,
+        "num_submodules": 0,
+        "num_wire_bits": 56,
+        "num_wires": 26
+      },
+      "invocation": "stat -json ",
+      "modules": {
+        "\\add_ripple": {
+          "num_cells": 37,
+          "num_cells_by_type": {
+            "$_AND_": 15,
+            "$_OR_": 7,
+            "$_XOR_": 15
+          },
+          "num_memories": 0,
+          "num_memory_bits": 0,
+          "num_port_bits": 25,
+          "num_ports": 3,
+          "num_processes": 0,
+          "num_pub_wire_bits": 42,
+          "num_pub_wires": 12,
+          "num_submodules": 0,
+          "num_wire_bits": 56,
+          "num_wires": 26
+        }
+      }
+    }
+  }
+}

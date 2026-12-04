@@ -17,4 +17,4 @@ The GPU path includes optional parity checks and a CUDA-event timing harness. Pu
 
 ## Input preparation
 
-[Lossless telemetry ingestion](lossless-ingestion/) compares frame-local bitpacking with DEFLATE on original rows and on delta byte planes. Rebuild the CPU tests, inspect all 60 measured cases, or compile the separate CUDA transform.
+[Lossless telemetry ingestion](lossless-ingestion/) compares frame-local bitpacking with DEFLATE on original rows and on delta byte planes. Rebuild the CPU tests, inspect all 60 CPU trials, or [compare nvCOMP pipelines on one A100](lossless-ingestion/GPU_BENCHMARK.md) using the measured 128 MiB device workload.

@@ -57,6 +57,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'numpy==1.26.4'
+      - name: Recompute published GPU compression statistics from raw trials
+        working-directory: inference-labs/lossless-ingestion
+        run: python check_gpu_results.py evidence/a100-nvcomp.json
       - working-directory: inference-labs/quantization-study
         run: |
           python study.py > "$RUNNER_TEMP/int4.json"

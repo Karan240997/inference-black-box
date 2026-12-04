@@ -13,14 +13,36 @@ flowchart TD
     F --> G
 ```
 
+## What changed on one A100
+
+Each input contained 4,194,304 rows (128 MiB), about three times the A100's 40 MiB L2 cache. An A100-SXM4-80GB ran the shared CUDA transform and nvCOMP 6.1.0.15. Both pipelines recovered every word after every timed decode and warm-up. The standalone CUDA executable also passed its eight comparisons with an independent CPU implementation, including partially filled tiles.
+
+| Input | Device pipeline | Stored bytes | Raw / stored | Encode, GB/s | Decode and restore, GB/s |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Counters | Direct nvCOMP LZ4 | 134,029,814 | 1.0014× | 6.09 | 48.79 |
+| Counters | Delta byte planes + nvCOMP LZ4 | 19,423,619 | 6.9100× | 6.81 | 9.17 |
+| Random | Direct nvCOMP LZ4 | 134,791,234 | 0.9957× | 5.54 | 34.61 |
+| Random | Delta byte planes + nvCOMP LZ4 | 134,791,226 | 0.9957× | 5.54 | 16.04 |
+
+On counters, organizing the deltas into byte planes reduced the output from 134.0 MB to 19.4 MB and modestly raised encode throughput. Restoring the original rows reduced decode throughput from 48.79 to 9.17 GB/s. On random words, the transform saved eight bytes, and both outputs exceeded the raw input. Choosing a layout therefore depends on the counter structure and how often downstream consumers need to decode it.
+
+| Isolated operation on counters | Median CUDA event time | Logical read + write | Fraction of catalog bandwidth |
+| --- | ---: | ---: | ---: |
+| Delta/byte-plane transform | 0.2710 ms | 990.5 GB/s | 48.6% |
+| Same-size device copy | 0.1682 ms | 1,596.0 GB/s | 78.3% |
+
+At this size the transform reached 62.1% of the measured copy rate. Those two rows count one logical read and one logical write per original byte. The full codec rates in the first table count each raw byte once and include synchronized API time. [Raw seven-trial results and software versions](evidence/a100-nvcomp.json)
+
 ## Reproduce
 
 Use an NVIDIA GPU with a compatible driver and CUDA Toolkit, including NVRTC. Install the CUDA-major-matched CuPy and nvCOMP Python packages. For CUDA 13:
 
 ```sh
-python -m pip install cupy-cuda13x nvidia-nvcomp-cu13
+python -m pip install cupy-cuda13x==14.2.0 nvidia-nvcomp-cu13==6.1.0.15
 python gpu_nvcomp.py --rows 4194304 --warmups 3 --repeats 7 --output gpu-results.json
 ```
+
+To validate the published summaries on a CPU, install NumPy and run `python check_gpu_results.py evidence/a100-nvcomp.json`. The checker regenerates both source inputs, checks the runner and kernel hashes, and recomputes medians, ratios and transfer rates from the recorded trials.
 
 For the NVIDIA A100 80GB **SXM** add `--peak-hbm-gb-s 2039` to report logical read/write throughput as a percent of that SKU's published peak. The PCIe variant has a different peak. [NVIDIA hardware specifications](https://www.nvidia.com/en-us/data-center/a100/)
 

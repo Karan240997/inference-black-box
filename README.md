@@ -8,7 +8,7 @@ A reproducible inference-incident replay lab. Compare how **FIFO** and **deadlin
 
 The [CUDA and OpenMP option pricer](gpu-labs/asian-option-pricer/) includes source, numerical controls and reproducible hardware timings. [What a second A100 buys for 4.19 million Monte Carlo paths](docs/asian-option-pricing-scaling.md) explains why an initial 2.21× speedup became 1.91× in longer counterbalanced runs.
 
-The [lossless telemetry ingestion lab](inference-labs/lossless-ingestion/) compares three C++ codecs on structured counters and random inputs. It includes the recorded CPU trials and a CUDA byte-plane transform with offline compilation checks.
+The [lossless telemetry ingestion lab](inference-labs/lossless-ingestion/) compares three C++ codecs on structured counters and random inputs. Its [A100 comparison](inference-labs/lossless-ingestion/GPU_BENCHMARK.md) measures the same nvCOMP LZ4 codec with and without a CUDA preconditioner, including the cost of restoring the full input.
 
 ## Developer tools
 

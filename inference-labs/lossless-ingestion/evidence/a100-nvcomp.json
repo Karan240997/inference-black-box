@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "sm": "80",
+  "l2_bytes": 41943040,
+  "device_memory_bytes": 85094825984,
+  "cuda_driver": 13020,
+  "cuda_runtime": 13020,
+  "cupy": "14.2.0",
+  "nvcomp": "6.1.0.15",
+  "numpy": "2.5.4",
+  "python": "3.12.3",
+  "rows": 4194304,
+  "seed": 616,
+  "repeats": 7,
+  "warmups": 3,
+  "kernel_sha256": "3d922572f4c512e237874840d4b7e536e7bf72830cdb3eaf44cea9c514f2298f",
+  "runner_sha256": "4b3687f8b161b3b590520c2712d40b71ec891c61452b12c231e55cfe7e1f157f",
+  "peak_hbm_GB_s": 2039.0,
+  "datasets": {
+    "counters": {
+      "raw_bytes": 134217728,
+      "fixture_sha256": "1bd7834b60ddb12300a4ae4cedb6e895ae3d81d8249d9dcaf2930a6ffad37b09",
+      "trials": [
+        {
+          "probe_ms": {
+            "device_copy": 0.16684800386428833,
+            "transform": 0.2726080119609833
+          },
+          "encode_order": [
+            "delta_planes_lz4",
+            "row_lz4"
+          ],
+          "codecs": {
+            "delta_planes_lz4": {
+              "encode_ms": 19.773073,
+              "decode_ms": 11.427729,
+              "stored_bytes": 19423619
+            },
+            "row_lz4": {
+              "encode_ms": 20.285805,
+              "decode_ms": 2.750706,
+              "stored_bytes": 134029814
+            }
+          }
+        },
+        {
+          "probe_ms": {
+            "transform": 0.2611519992351532,
+            "device_copy": 0.1834239959716797
+          },
+          "encode_order": [
+            "row_lz4",
+            "delta_planes_lz4"
+          ],
+          "codecs": {
+            "row_lz4": {
+              "encode_ms": 22.043098,
+              "decode_ms": 2.675884,
+              "stored_bytes": 134029814
+            },
+            "delta_planes_lz4": {
+              "encode_ms": 16.72352,
+              "decode_ms": 15.30996,
+              "stored_bytes": 19423619
+            }
+          }
+        },
+        {
+          "probe_ms": {
+            "device_copy": 0.16672000288963318,
+            "transform": 0.30371201038360596
+          },
+          "encode_order": [
+            "delta_planes_lz4",
+            "row_lz4"
+          ],
+          "codecs": {
+            "delta_planes_lz4": {
+              "encode_ms": 19.55559,
+              "decode_ms": 11.371733,
+              "stored_bytes": 19423619
+            },
+            "row_lz4": {
+              "encode_ms": 20.346501,
+              "decode_ms": 2.759402,
+              "stored_bytes": 134029814
+            }
+          }
+        },
+        {
+          "probe_ms": {
+            "transform": 0.26128000020980835,
+            "device_copy": 0.18380799889564514
+          },
+          "encode_order": [
+            "row_lz4",
+            "delta_planes_lz4"
+          ],
+          "codecs": {
+            "row_lz4": {
+              "encode_ms": 22.062153,
+              "decode_ms": 2.692646,
+              "stored_bytes": 134029814
+            },
+            "delta_planes_lz4": {
+              "encode_ms": 25.510082,
+              "decode_ms": 17.608068,
+              "stored_bytes": 19423619
+            }
+          }
+        },
+        {
+          "probe_ms": {
+            "device_copy": 0.16819199919700623,
+            "transform": 0.2715199887752533
+          },
+          "encode_order": [
+            "delta_planes_lz4",
+            "row_lz4"
+          ],
+          "codecs": {
+            "delta_planes_lz4": {
+              "encode_ms": 17.334479,
+              "decode_ms": 14.643246,
+              "stored_bytes": 19423619
+            },
+            "row_lz4": {
+              "encode_ms": 23.137623,
+              "decode_ms": 6.179938,
+              "stored_bytes": 134029814
+            }
+          }
+        },
+        {
+          "probe_ms": {
+            "transform": 0.26368001103401184,
+            "device_copy": 0.18582400679588318
+          },
+          "encode_order": [
+            "row_lz4",
+            "delta_planes_lz4"
+          ],
+          "codecs": {
+            "row_lz4": {
+              "encode_ms": 28.012075,
+              "decode_ms": 9.623507,
+              "stored_bytes": 134029814
+            },
+            "delta_planes_lz4": {
+              "encode_ms": 23.859281,
+              "decode_ms": 16.340094,
+              "stored_bytes": 19423619
+            }
+          }
+        },
+        {
+          "probe_ms": {
+            "device_copy": 0.16681599617004395,
+            "transform": 0.2710080146789551
+          },
+          "encode_order": [
+            "delta_planes_lz4",
+            "row_lz4"
+          ],
+          "codecs": {
+            "delta_planes_lz4": {
+              "encode_ms": 19.698341,
+              "decode_ms": 11.452896,
+              "stored_bytes": 19423619
+            },
+            "row_lz4": {
+              "encode_ms": 20.276077,
+              "decode_ms": 2.740677,
+              "stored_bytes": 134029814
+            }
+          }
+        }
+      ],
+      "summary": {
+        "row_lz4": {
+          "ratio": 1.0014020313420715,
+          "stored_bytes": 134029814,
+          "encode_input_GB_s": 6.088877706754286,
+          "decode_output_GB_s": 48.79391981549464
+        },
+        "delta_planes_lz4": {
+          "ratio": 6.910026808083499,
+          "stored_bytes": 19423619,
+          "encode_input_GB_s": 6.813656439392536,
+          "decode_output_GB_s": 9.16584533238054
+        },
+        "transform": {
+          "median_ms": 0.2710080146789551,
+          "logical_read_write_GB_s": 990.507444283511,
+          "logical_percent_of_spec_peak": 48.57809927824968
+        },
+        "device_copy": {
+          "median_ms": 0.16819199919700623,
+          "logical_read_write_GB_s": 1596.0060958998226,
+          "logical_percent_of_spec_peak": 78.27396252573921
+        }
+      }
+    },
+    "random": {
+      "raw_bytes": 134217728,
+      "fixture_sha256": "680a2531724719f10107f270b96bbbaacf8dcbac5fc0b68fcc461a74e25f62b9",
+      "trials": [
+        {
+          "probe_ms": {
+            "device_copy": 0.16646400094032288,
+            "transform": 0.2763200104236603
+          },
+          "encode_order": [
+            "delta_planes_lz4",
+            "row_lz4"
+          ],
+          "codecs": {
+            "delta_planes_lz4": {
+              "encode_ms": 23.998164,
+              "decode_ms": 6.241304,
+              "stored_bytes": 134791226
+            },
+            "row_lz4": {
+              "encode_ms": 25.981765,
+              "decode_ms": 2.638403,
+              "stored_bytes": 134791234
+            }
+          }
+        },
+        {
+          "probe_ms": {
+            "transform": 0.2627519965171814,
+            "device_copy": 0.1815679967403412
+          },
+          "encode_order": [
+            "row_lz4",
+            "delta_planes_lz4"
+          ],
+          "codecs": {
+            "row_lz4": {
+              "encode_ms": 24.183215,
+              "decode_ms": 1.767762,
+              "stored_bytes": 134791234
+            },
+            "delta_planes_lz4": {
+              "encode_ms": 24.211157,
+              "decode_ms": 8.366925,
+              "stored_bytes": 134791226
+            }
+          }
+        },
+        {
+          "probe_ms": {
+            "device_copy": 0.16787199676036835,
+            "transform": 0.27027198672294617
+          },
+          "encode_order": [
+            "delta_planes_lz4",
+            "row_lz4"
+          ],
+          "codecs": {
+            "delta_planes_lz4": {
+              "encode_ms": 24.044312,
+              "decode_ms": 7.662629,
+              "stored_bytes": 134791226
+            },
+            "row_lz4": {
+              "encode_ms": 24.168507,
+              "decode_ms": 3.878384,
+              "stored_bytes": 134791234
+            }
+          }
+        },
+        {
+          "probe_ms": {
+            "transform": 0.2624959945678711,
+            "device_copy": 0.18188799917697906
+          },
+          "encode_order": [
+            "row_lz4",
+            "delta_planes_lz4"
+          ],
+          "codecs": {
+            "row_lz4": {
+              "encode_ms": 24.207441,
+              "decode_ms": 1.757673,
+              "stored_bytes": 134791234
+            },
+            "delta_planes_lz4": {
+              "encode_ms": 24.450863,
+              "decode_ms": 8.479458,
+              "stored_bytes": 134791226
+            }
+          }
+        },
+        {
+          "probe_ms": {
+            "device_copy": 0.1656319946050644,
+            "transform": 0.27142399549484253
+          },
+          "encode_order": [
+            "delta_planes_lz4",
+            "row_lz4"
+          ],
+          "codecs": {
+            "delta_planes_lz4": {
+              "encode_ms": 27.802538,
+              "decode_ms": 9.931481,
+              "stored_bytes": 134791226
+            },
+            "row_lz4": {
+              "encode_ms": 34.40099,
+              "decode_ms": 5.772525,
+              "stored_bytes": 134791234
+            }
+          }
+        },
+        {
+          "probe_ms": {
+            "transform": 0.2625280022621155,
+            "device_copy": 0.18438400328159332
+          },
+          "encode_order": [
+            "row_lz4",
+            "delta_planes_lz4"
+          ],
+          "codecs": {
+            "row_lz4": {
+              "encode_ms": 37.164089,
+              "decode_ms": 8.418844,
+              "stored_bytes": 134791234
+            },
+            "delta_planes_lz4": {
+              "encode_ms": 30.684423,
+              "decode_ms": 10.69519,
+              "stored_bytes": 134791226
+            }
+          }
+        },
+        {
+          "probe_ms": {
+            "device_copy": 0.16633599996566772,
+            "transform": 0.2863039970397949
+          },
+          "encode_order": [
+            "delta_planes_lz4",
+            "row_lz4"
+          ],
+          "codecs": {
+            "delta_planes_lz4": {
+              "encode_ms": 23.326501,
+              "decode_ms": 6.257566,
+              "stored_bytes": 134791226
+            },
+            "row_lz4": {
+              "encode_ms": 24.043089,
+              "decode_ms": 3.879065,
+              "stored_bytes": 134791234
+            }
+          }
+        }
+      ],
+      "summary": {
+        "row_lz4": {
+          "ratio": 0.995745227764589,
+          "stored_bytes": 134791234,
+          "encode_input_GB_s": 5.544482293688127,
+          "decode_output_GB_s": 34.60661141341342
+        },
+        "delta_planes_lz4": {
+          "ratio": 0.9957452868631078,
+          "stored_bytes": 134791226,
+          "encode_input_GB_s": 5.5436313101435015,
+          "decode_output_GB_s": 16.041464217738298
+        },
+        "transform": {
+          "median_ms": 0.27027198672294617,
+          "logical_read_write_GB_s": 993.2048794800595,
+          "logical_percent_of_spec_peak": 48.71039134281802
+        },
+        "device_copy": {
+          "median_ms": 0.16787199676036835,
+          "logical_read_write_GB_s": 1599.0484487009624,
+          "logical_percent_of_spec_peak": 78.42317060818844
+        }
+      }
+    }
+  }
+}

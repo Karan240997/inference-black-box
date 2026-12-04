@@ -2,7 +2,7 @@
 
 A collector receives eight 32-bit counters at each timestamp. Should it compress the rows as they arrive, or rearrange them first? On a deterministic 4,194,720-byte counter stream, conventional DEFLATE stored 1,881,500 bytes. Encoding the differences between adjacent samples in the fewest bits needed per field stored 394,739 bytes. On uniformly random integers, the same bitpacker expanded the input by 429 bytes. The shape of the data determines which result is relevant.
 
-This lab implements a CPU encoder and decoder in C++17 and a separate CUDA C++ transform that could prepare device-resident records for a downstream compressor. The measurements below come from CPU runs.
+This lab implements a CPU encoder and decoder in C++17 and a CUDA C++ transform for device-resident records. [The A100 benchmark](GPU_BENCHMARK.md) compares direct nvCOMP LZ4 against the same codec after the transform. On 128 MiB of structured counters, the stored size fell from 134,029,814 bytes to 19,423,619, while decode and reconstruction slowed from 48.79 to 9.17 GB/s. The table below records the separate CPU experiments.
 
 ## Where the bytes go
 
@@ -58,7 +58,7 @@ The correctness suite covers 63 pattern/length combinations, all 33 bit widths f
 
 The optional [CUDA implementation](delta_planes.cu) covers the delta/byte-plane transform. A block loads 32 rows of eight fields into shared memory. After a block barrier, each warp reads one field, differences adjacent samples, and writes 32 contiguous bytes at a time into each byte plane. The first row of a tile reads its predecessor from global memory when needed. The final tile handles partial rows.
 
-CUDA 13.1.115 compiled and linked the device-check executable offline for `sm_80`, `sm_90`, and `sm_100`. The build host had no CUDA driver/device and returned skip code 77. Device correctness, elapsed time, occupancy, and transfer bandwidth have not been measured. On a compatible CUDA machine, build and run the eight device/CPU comparisons with:
+The device-check executable compiled for `sm_80`, `sm_90`, and `sm_100`; it subsequently passed all eight device/CPU checks on an A100-SXM4-80GB. The [nvCOMP study](GPU_BENCHMARK.md) reports full-pipeline timings, an event-timed kernel comparison with a device copy, and exact validation on 128 MiB inputs. Build the standalone verifier with:
 
 ```sh
 mkdir -p build

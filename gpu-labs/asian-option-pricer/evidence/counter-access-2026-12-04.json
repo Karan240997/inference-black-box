@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-04",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "cuda_compiler": "13.2.86",
+  "pricer_self_test": {
+    "backend": "cuda",
+    "zero_volatility": true,
+    "one_step_asian_equals_european": true,
+    "european_within_five_standard_errors": true
+  },
+  "nsight_compute_access": "ERR_NVGPUCTRPERM",
+  "collected_hardware_metrics": []
+}

@@ -60,10 +60,36 @@ class StreamProbeTests(unittest.TestCase):
         empty = adapt(Trace(0, ((30, frame("done", reason="stop")),)))
         reject = adapt(Trace(0, ((30, "rejected"),)))
         self.assertEqual((empty.status, reject.status), ("empty", "rejected"))
-        self.assertEqual(score([empty, reject], 150, 300),
-                         {"offered": 2, "joint_on_time": 0,
-                          "first_text_p95": {"ms": None, "n": 0},
-                          "first_visible_p95": {"ms": None, "n": 0}})
+        scored = score([empty, reject], 150, 300)
+        self.assertEqual(scored["offered"], 2)
+        self.assertEqual(scored["joint_on_time"], 0)
+        self.assertEqual(scored["deadline_outcomes"]["no_visible"], 2)
+        self.assertEqual(scored["terminal_statuses"], {"empty": 1, "rejected": 1})
+        for metric in ("first_text_p95", "first_visible_p95"):
+            self.assertEqual(scored[metric], {"ms": None, "n": 0})
+
+    def test_misses_partition_offered_load_without_counting_failed_streams_as_late(self):
+        token = frame("text", text="visible")
+        done = frame("done", reason="stop")
+        cases = [
+            ((150, token), (300, done)),
+            ((151, token), (300, done)),
+            ((150, token), (301, done)),
+            ((151, token), (301, done)),
+            ((151, token), (301, "transport_error")),
+            ((40, frame("reasoning", text="hidden")), (80, frame("error"))),
+        ]
+        offers = [adapt(Trace(0, events)) for events in cases]
+        scored = score(offers, 150, 300)
+        self.assertEqual(scored["deadline_outcomes"], {
+            "on_time": 1, "no_visible": 1, "no_completion": 1,
+            "visible_late": 1, "completion_late": 1, "both_late": 1,
+        })
+        self.assertEqual(sum(scored["deadline_outcomes"].values()), scored["offered"])
+        self.assertEqual(scored["terminal_statuses"],
+                         {"completed": 4, "transport_error": 1, "provider_error": 1})
+        self.assertEqual(scored["joint_on_time"], 1)
+        self.assertEqual(score([], 150, 300)["terminal_statuses"], {})
 
     def test_deadlines_inclusive_and_offer_clock_does_not_reset(self):
         out = adapt(Trace(20, ((170, frame("text", text="visible")),
@@ -85,4 +111,7 @@ class StreamProbeTests(unittest.TestCase):
         self.assertEqual((a["first_visible_p95"], b["first_visible_p95"]),
                          ({"ms": 210, "n": 3}, {"ms": 150, "n": 4}))
         self.assertEqual((a["joint_on_time"], b["joint_on_time"]), (1, 3))
+        self.assertEqual(a["deadline_outcomes"]["visible_late"], 2)
+        self.assertEqual(a["deadline_outcomes"]["no_visible"], 1)
+        self.assertEqual(b["deadline_outcomes"]["completion_late"], 1)
         self.assertEqual(result["failure_control"]["status"], "provider_error")

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import codecs
 import json
+from collections import Counter
 from collections.abc import Iterable, Iterator
 from dataclasses import asdict, dataclass
 
@@ -133,15 +134,32 @@ def score(outcomes: list[Outcome], visible_slo: int, completion_slo: int) -> dic
         rank = (95 * len(samples) + 99) // 100
         return {"ms": samples[rank - 1] if rank else None, "n": len(samples)}
 
+    deadline_outcomes = dict.fromkeys(
+        ("on_time", "no_visible", "no_completion", "visible_late",
+         "completion_late", "both_late"),
+        0,
+    )
+    for outcome in outcomes:
+        if outcome.first_visible_ms is None:
+            bucket = "no_visible"
+        elif outcome.status != "completed" or outcome.completion_ms is None:
+            bucket = "no_completion"
+        else:
+            visible_late = outcome.first_visible_ms > visible_slo
+            completion_late = outcome.completion_ms > completion_slo
+            bucket = {
+                (False, False): "on_time",
+                (True, False): "visible_late",
+                (False, True): "completion_late",
+                (True, True): "both_late",
+            }[visible_late, completion_late]
+        deadline_outcomes[bucket] += 1
+
     return {
         "offered": len(outcomes),
-        "joint_on_time": sum(
-            o.first_visible_ms is not None
-            and o.first_visible_ms <= visible_slo
-            and o.completion_ms is not None
-            and o.completion_ms <= completion_slo
-            for o in outcomes
-        ),
+        "joint_on_time": deadline_outcomes["on_time"],
+        "deadline_outcomes": deadline_outcomes,
+        "terminal_statuses": dict(Counter(o.status for o in outcomes)),
         "first_text_p95": p95(o.first_text_ms for o in outcomes),
         "first_visible_p95": p95(o.first_visible_ms for o in outcomes),
     }

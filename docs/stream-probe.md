@@ -44,3 +44,23 @@ This command uses an offline, synthetic normalized protocol and does not
 exercise a provider SDK, retries, Kafka, a GPU, or the hosted console.
 
 [WHATWG SSE framing](https://html.spec.whatwg.org/multipage/server-sent-events.html#parsing-an-event-stream)
+
+### Diagnose an offered request that missed
+
+The CLI partitions every offer into exactly one `deadline_outcomes` bucket.
+No visible answer takes precedence over no completion; only completed answers
+can be late on one or both deadlines. The separate `terminal_statuses`
+histogram distinguishes rejects, transport/provider errors, cuts and normal
+stops without inventing completion times.
+
+| Synthetic policy | On time | No visible answer | Visible, no completion | Visible late only | Completion late only | Both late |
+|---|---:|---:|---:|---:|---:|---:|
+| Early hidden | 1 | 1 | 0 | 2 | 0 | 0 |
+| Earlier visible | 3 | 0 | 0 | 0 | 1 | 0 |
+
+The second policy's late stop is a different investigation from the first
+policy's two late visible outputs. First look at post-first-output work for
+the former, and wait to visible text for the latter. The buckets identify the
+symptom, not whether the root cause sits in the queue, model, or transport.
+Completion here means the fixture's successful protocol stop, not HTTP EOF
+or UI paint. No live model or hardware runs are implied.

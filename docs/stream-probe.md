@@ -64,3 +64,32 @@ the former, and wait to visible text for the latter. The buckets identify the
 symptom, not whether the root cause sits in the queue, model, or transport.
 Completion here means the fixture's successful protocol stop, not HTTP EOF
 or UI paint. No live model or hardware runs are implied.
+
+### Verify the transport boundary on a real socket
+
+```sh
+python3 -m inference_black_box.loopback_probe
+```
+
+This starts a temporary localhost HTTP/1.1 server and sends six independent
+offers through it. The server emits synthetic SSE, not model output. The
+client deliberately reads in small fragments and separately verifies the
+declared HTTP body length. It attributes visible text to incremental receipt
+and keeps that observation even when the response cannot count as complete.
+
+| Response | Classification | Counts as complete? |
+| --- | --- | --- |
+| Visible text, stop, complete body | completed | Yes |
+| HTTP 503, before text | rejected | No |
+| Visible text, clean body EOF, no stop | incomplete | No |
+| Visible text, body shorter than declared | transport_error | No |
+| Visible text and stop, body shorter than declared | transport_error | No |
+| Visible text, explicit error, complete body | provider_error | No |
+
+The stop time remains the protocol timestamp, but is only accepted after
+the HTTP body passes the length check. In a rollout, keep both signals:
+visible output can be fast even if users receive an interrupted answer.
+Payloads and absolute request identifiers do not enter the report. This
+fixture verifies fixed-length loopback HTTP only; it does not cover HTTP/2,
+chunked framing, client cancellation, live providers, model latency or the
+hosted console. The displayed wall times are not a speed benchmark.

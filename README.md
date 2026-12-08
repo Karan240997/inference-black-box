@@ -50,7 +50,7 @@ Seed 23, inclusive cutoff at 2,800 ms. The number in parentheses is the p95 samp
 | Burst | 27/72 | 45/72 | 667 ms (51) | 402 ms (45) |
 | Burst + worker loss | 17/72 | 42/72 | 896 ms (46) | 415 ms (42) |
 
-The deadline policy expires 17 already-admitted requests in the outage case. Dropping requests changes who enters the latency percentile. The [walkthrough and replay methodology](docs/REPLAY_DEMO.md) cover tenant breakdowns, retry rules, estimate error and optional Kafka recovery. A separate [streaming probe](docs/stream-probe.md) shows how an early hidden text chunk can make a latency metric look better while visible output arrives later.
+The deadline policy expires 17 already-admitted requests in the outage case. Dropping requests changes who enters the latency percentile. The [walkthrough and replay methodology](docs/REPLAY_DEMO.md) cover tenant breakdowns, retry rules, estimate error and optional Kafka recovery. A separate [streaming probe](docs/stream-probe.md) shows how an early hidden text chunk can hide slow visible output, and a local HTTP fixture detects a short response even after a stop event.
 
 ## Reproduce a result
 

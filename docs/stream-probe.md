@@ -93,3 +93,8 @@ Payloads and absolute request identifiers do not enter the report. This
 fixture verifies fixed-length loopback HTTP only; it does not cover HTTP/2,
 chunked framing, client cancellation, live providers, model latency or the
 hosted console. The displayed wall times are not a speed benchmark.
+
+Open `web/transport-report.html` directly from a checkout for the offline
+operator view. Regenerate it with `python3 -m inference_black_box.transport_report
+> web/transport-report.html` from the repository root. The report omits elapsed
+timings so CI can compare it byte for byte.

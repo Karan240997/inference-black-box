@@ -18,3 +18,5 @@ jobs:
           python -m inference_black_box export --output "$RUNNER_TEMP/replays.json" --js-output "$RUNNER_TEMP/replays.js"
           cmp "$RUNNER_TEMP/replays.json" web/replays.json
           cmp "$RUNNER_TEMP/replays.js" web/replays.js
+          python -m inference_black_box.transport_report > "$RUNNER_TEMP/transport-report.html"
+          cmp "$RUNNER_TEMP/transport-report.html" web/transport-report.html

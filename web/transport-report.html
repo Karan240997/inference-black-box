@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference response integrity | Inference Black Box</title>
+<style>
+body{margin:0;background:#101a29;color:#f1f6fc;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:58rem;margin:auto;padding:2rem 1rem 3rem}
+a{color:#9bd8ff} a:focus-visible,.table:focus-visible{outline:3px solid #ffd17a}
+h1{line-height:1.12;font-size:clamp(2rem,6vw,3.5rem);margin-bottom:.5rem}
+.score{display:flex;flex-wrap:wrap;gap:1rem;margin:1.5rem 0}
+.score p{margin:0;background:#1d2e43;padding:.8rem 1rem;border-radius:.6rem}
+strong{color:#bce7ff} .table{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:36rem}
+caption{text-align:left;font-weight:bold;margin:.25rem 0 .6rem}
+th,td{text-align:left;border-bottom:1px solid #667991;padding:.65rem}
+thead{background:#1d2e43} tr:target{background:#324766;scroll-margin:1rem}
+small{color:#c3d2e3}
+</style>
+</head>
+<body><main>
+<a href="index.html">Scheduler replay console</a>
+<h1>Visible text isn’t a complete response</h1>
+<p>Six requests went through a local fixed-length HTTP/1.1 server emitting synthetic
+server-sent events. The report shows what the client actually observed.</p>
+<div class="score">
+<p><strong>5/6</strong> received visible text</p>
+<p><strong>1/6</strong> completed</p>
+</div>
+<p><a href="#short-after-stop">Inspect the stop followed by a short body</a>.
+Classify it separately from a clean EOF without a stop or an explicit provider error.</p>
+<div class="table" tabindex="0" role="region" aria-label="Response evidence">
+<table><caption>Transport and application outcomes</caption>
+<thead><tr><th scope="col">Scenario</th><th scope="col">Visible text</th>
+<th scope="col">Completed</th><th scope="col">Classification</th></tr></thead>
+<tbody>
+<tr id="ok"><th scope="row">Text and stop; body length matches</th><td>Yes</td><td>Yes</td><td><code>completed</code></td></tr>
+<tr id="busy"><th scope="row">HTTP 503</th><td>No</td><td>No</td><td><code>rejected</code></td></tr>
+<tr id="clean-eof"><th scope="row">Text; body length matches, no stop</th><td>Yes</td><td>No</td><td><code>incomplete</code></td></tr>
+<tr id="short-body"><th scope="row">Text; body shorter than declared</th><td>Yes</td><td>No</td><td><code>transport_error</code></td></tr>
+<tr id="short-after-stop"><th scope="row">Text and stop; body shorter than declared</th><td>Yes</td><td>No</td><td><code>transport_error</code></td></tr>
+<tr id="provider-error"><th scope="row">Text and provider error; body length matches</th><td>Yes</td><td>No</td><td><code>provider_error</code></td></tr>
+</tbody></table></div>
+<p><small>Local transport fixture only. No raw output or wall-clock timings are
+included. No live model, external provider, HTTP/2 or chunked-body coverage.</small></p>
+</main></body>
+</html>

@@ -87,6 +87,35 @@ python3 -m inference_black_box.bench --scenario baseline --seeds 50 --estimate-b
 
 With the low estimate, the deadline policy delivered 129 late first tokens across the 50 outage seeds. In steady traffic, exact estimates tied FIFO in all 50 seeds. With estimates 30% too high, deadline admission lost 20 seeds and tied 30. These paired simulations test sensitivity within one fixture family. Real serving would also need calibrated service distributions, concurrent batching, KV-cache limits and tenant-level SLOs.
 
+### Audit the queue-aging trade-off
+
+Compare the admitted-work dispatch thresholds without changing traffic, worker
+loss, or estimator precision. At 0 ms every feasible queued request is ranked
+by ingress age. At 2,801 ms, no request can age into promotion within this
+2,800-ms replay. FIFO is the unchanged control.
+
+```sh
+python3 -m inference_black_box.bench --scenario worker_loss --seeds 50 --estimate-bps 10000 --aging-ms 0 240 2801
+```
+
+| Aging threshold | Standard on time / offered | Premium on time / offered | Peak queued age, standard / premium |
+| --- | ---: | ---: | ---: |
+| 0 ms | 1,670 / 2,691 | 369 / 909 | 450 / 244 ms |
+| 240 ms (default) | 1,595 / 2,691 | 472 / 909 | 443 / 242 ms |
+| 2,801 ms (no promotion within replay) | 1,565 / 2,691 | 530 / 909 | 468 / 240 ms |
+| FIFO control | 647 / 2,691 | 185 / 909 | 1,009 / 957 ms |
+
+Compared with no promotion, the default serves 30 more standard requests on
+time, but 58 fewer premium requests. That trade-off disappears in the median
+paired change versus FIFO, which is identical for these two thresholds. Peak
+queued age is time since original ingress sampled at queue departure or the
+cutoff, including expired and retrying requests. It is **not** cumulative time
+spent in the queue or the age of the oldest request at the end only. Rejected
+requests never enter the queue, but remain in every on-time denominator.
+Aging cannot rescue an infeasible deadline, create worker slots, or guarantee
+bounded waits; choose a policy against both tenants' SLOs using a real workload
+before rollout. No scheduler default or browser fixture changes here.
+
 ### Optional Kafka and SQLite recovery check
 
 Use a disposable local Kafka broker with topic creation and deletion enabled. The probe creates and removes its own topic and temporary database. From the repository root:

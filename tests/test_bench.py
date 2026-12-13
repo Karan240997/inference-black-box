@@ -3,7 +3,7 @@ import subprocess
 import sys
 import unittest
 
-from inference_black_box.bench import peak_queued_age_by_tenant
+from inference_black_box.bench import audit_tenant_gates, peak_queued_age_by_tenant
 from inference_black_box.replay import Event, Request
 
 
@@ -37,6 +37,41 @@ class QueueAgingBenchTests(unittest.TestCase):
         invalid = subprocess.run(cmd + ["-1"], capture_output=True, text=True)
         self.assertEqual(invalid.returncode, 2)
         self.assertIn("nonnegative", invalid.stderr)
+
+    def test_release_gate_exact_boundary_and_missing_evidence(self):
+        report = {
+            "offered_population_totals": {
+                "deadline": {"standard_offered": 3, "standard_on_time": 2},
+            },
+            "peak_queued_ingress_age_ms_by_policy_and_tenant": {
+                "deadline": {"standard": 450},
+            },
+        }
+        gate = lambda minimum: audit_tenant_gates(report, {"standard": (minimum, 450)})
+        self.assertTrue(gate(6666)["pass"])
+        self.assertFalse(gate(6667)["pass"])
+        report["peak_queued_ingress_age_ms_by_policy_and_tenant"]["deadline"]["standard"] = None
+        self.assertFalse(gate(0)["tenants"]["standard"]["queue_age_pass"])
+        report["offered_population_totals"]["deadline"] = {"standard_offered": 0, "standard_on_time": 0}
+        self.assertFalse(gate(0)["tenants"]["standard"]["on_time_pass"])
+
+    def test_release_gate_cli_reports_all_candidates_and_uses_exit_status(self):
+        cmd = [sys.executable, "-m", "inference_black_box.bench", "--scenario", "worker_loss",
+               "--seeds", "50", "--estimate-bps", "10000",
+               "--tenant-gate", "standard:5800:450", "--tenant-gate", "premium:5100:250"]
+        switch = ["--require-pass", "--aging-ms"]
+        result = subprocess.run(cmd + switch + ["0", "240", "2801"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        reports = [r["tenant_release_gate"] for r in json.loads(result.stdout)]
+        self.assertEqual([r["pass"] for r in reports], [False, True, False])
+        self.assertFalse(reports[0]["tenants"]["premium"]["on_time_pass"])
+        self.assertFalse(reports[2]["tenants"]["standard"]["queue_age_pass"])
+        result = subprocess.run(cmd + switch + ["240"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0)
+        self.assertTrue(json.loads(result.stdout)[0]["tenant_release_gate"]["pass"])
+        duplicate = subprocess.run(cmd[:-1] + ["standard:5800:450"], capture_output=True, text=True)
+        self.assertEqual(duplicate.returncode, 2)
+        self.assertIn("exactly one --tenant-gate per tenant", duplicate.stderr)
 
 
 if __name__ == "__main__":

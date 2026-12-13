@@ -116,6 +116,34 @@ Aging cannot rescue an infeasible deadline, create worker slots, or guarantee
 bounded waits; choose a policy against both tenants' SLOs using a real workload
 before rollout. No scheduler default or browser fixture changes here.
 
+### Set an explicit gate before comparing policies
+
+Apply illustrative floors of 58% standard and 51% premium on-time first
+tokens out of offered requests, and caps of 450 ms and 250 ms on their
+respective peak queued ingress ages. These are example review thresholds,
+not proposed production SLOs.
+
+```sh
+python3 -m inference_black_box.bench --scenario worker_loss --seeds 50 --estimate-bps 10000 \
+  --tenant-gate standard:5800:450 --tenant-gate premium:5100:250 --aging-ms 0 240 2801
+```
+
+| Aging | Standard | Premium | Decision |
+| --- | --- | --- | --- |
+| 0 ms | Pass | On-time miss: 369 / 909 | Hold |
+| 240 ms | Pass | Pass | Pass this replay |
+| 2,801 ms | Queue cap miss: 468 > 450 ms | Pass | Hold |
+
+Use one gate per tenant in `TENANT:MIN_ON_TIME_BPS:MAX_QUEUE_MS` format.
+Threshold comparisons are inclusive and use exact offered counts, not rounded
+percentages. A tenant with no eligible observations for a measure cannot pass
+it. The gate evaluates the deadline candidate; FIFO remains a reference. The
+floor is pooled within each tenant over the chosen seeds, not a guarantee on
+every seed. Gate results are diagnostic by default. Add `--require-pass` to
+return exit 1 if any selected configuration fails; JSON still goes to stdout.
+To enforce a single choice, select one aging threshold and one estimate.
+Omitting the gate retains the original benchmark output.
+
 ### Optional Kafka and SQLite recovery check
 
 Use a disposable local Kafka broker with topic creation and deletion enabled. The probe creates and removes its own topic and temporary database. From the repository root:

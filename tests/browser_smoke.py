@@ -106,6 +106,19 @@ def exercise(browser, entry, size, keyboard):
     expect(page.locator("#page")).to_have_text("2 / 5")
     page.get_by_role("button", name="Prev").click()
     expect(page.locator("#page")).to_have_text("1 / 5")
+    # When the focused button disables itself, keep keyboard navigation in the pager.
+    next_page, prev_page = page.locator("#next"), page.locator("#prev")
+    next_page.focus()
+    for n in range(2, 6):
+        page.keyboard.press("Enter")
+        expect(page.locator("#page")).to_have_text(f"{n} / 5")
+    expect(next_page).to_be_disabled()
+    expect(prev_page).to_be_focused()
+    for n in range(4, 0, -1):
+        page.keyboard.press("Enter")
+        expect(page.locator("#page")).to_have_text(f"{n} / 5")
+    expect(prev_page).to_be_disabled()
+    expect(next_page).to_be_focused()
     assert page.evaluate("document.documentElement.scrollWidth === window.innerWidth"), "horizontal page overflow"
     assert not requests and not failures, (requests, failures)
     screenshot_dir = os.getenv("SCREENSHOT_DIR")

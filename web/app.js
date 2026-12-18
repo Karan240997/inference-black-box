@@ -239,8 +239,15 @@
     $("play").addEventListener("click",play);
     $("tenant-filter").addEventListener("change",()=>{page=0;showRequests();});
     $("outcome-filter").addEventListener("change",()=>{page=0;showRequests();});
-    $("prev").addEventListener("click",()=>{page=Math.max(0,page-1);showRequests();});
-    $("next").addEventListener("click",()=>{page++;showRequests();});
+    function turnPage(event, step, fallback) {
+      const button=event.currentTarget;
+      const hadFocus=document.activeElement===button;
+      page+=step;
+      showRequests();
+      if (hadFocus && button.disabled && !fallback.disabled) fallback.focus();
+    }
+    $("prev").addEventListener("click",event=>turnPage(event,-1,$("next")));
+    $("next").addEventListener("click",event=>turnPage(event,1,$("prev")));
     $("requests").addEventListener("click",({target})=>{
       const button = target.closest("button[data-request]");
       if (button) {

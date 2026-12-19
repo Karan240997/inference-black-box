@@ -41,6 +41,25 @@ class ReplayTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "identity collision"):
             snapshot(s.requests, orig + (replace(orig[0], time_ms=3000),), 0)
 
+    def test_reversed_receipts_allow_sparse_sequences_and_same_time_ties(self):
+        s = Scenario("one", "One", 0, 100, 1, 1, (request("s"),))
+        events = run(s, "fifo")
+        sparse = tuple(replace(event, seq=event.seq * 10) for event in events)
+        self.assertEqual(
+            snapshot(s.requests, events, 30),
+            snapshot(s.requests, tuple(reversed(sparse)) + sparse[:1], 30),
+        )
+
+    def test_nonmonotonic_producer_clock_rejects_even_beyond_cutoff(self):
+        s = Scenario("one", "One", 0, 100, 1, 1, (request("s"),))
+        offer, admit, start, token, done = run(s, "fifo")
+        # Timestamp sorting alone would hide a backwards clock in producer order.
+        invalid = (offer, admit, replace(start, seq=token.seq), replace(token, seq=start.seq), done)
+        for cutoff in (0, 30, 100):
+            with self.subTest(cutoff=cutoff):
+                with self.assertRaisesRegex(ValueError, "event time regressed at sequence 4 after 3"):
+                    snapshot(s.requests, invalid, cutoff)
+
     def test_cutoff_does_not_import_future_tokens(self):
         s = Scenario("one", "One", 0, 100, 1, 1, (request("s"),))
         events = run(s, "fifo")

@@ -212,9 +212,16 @@ def snapshot(requests: Iterable[Request], receipts: Iterable[Event], cutoff_ms: 
         if event.seq in known and known[event.seq] != event:
             raise ValueError(f"receipt identity collision: {event.seq}")
         known[event.seq] = event
-    # Sequence identity is monotone in event time for this producer. Gaps are
-    # expected for incomplete ingress snapshots; illegal transitions fail closed.
-    events = sorted((e for e in known.values() if e.time_ms <= cutoff_ms), key=lambda e: (e.time_ms, e.seq))
+    # A snapshot contains one producer stream. Receipt order and sequence
+    # gaps are allowed, but producer time must not move backwards.
+    events: list[Event] = []
+    previous: Event | None = None
+    for event in sorted(known.values(), key=lambda e: e.seq):
+        if previous is not None and event.time_ms < previous.time_ms:
+            raise ValueError(f"event time regressed at sequence {event.seq} after {previous.seq}")
+        previous = event
+        if event.time_ms <= cutoff_ms:
+            events.append(event)
     offered = {r.id: r for r in requests}
     rows: dict[str, dict] = {}
     depth = 0
